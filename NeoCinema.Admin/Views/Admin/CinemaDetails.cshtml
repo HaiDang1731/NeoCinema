@@ -1,0 +1,146 @@
+@model NeoCinema.Core.Models.Cinema
+
+@{
+ViewData["Title"] = "Chi tiết rạp";
+}
+
+<div class="container">
+  <div class="page-inner">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+      <div>
+        <h3 class="fw-bold mb-3">@Model.Name - Phòng chiếu</h3>
+        <div class="text-muted">@Model.Address (@Model.Region)</div>
+      </div>
+      <div class="ms-auto py-2 py-md-0">
+        <a asp-action="Cinema" class="btn btn-secondary">Quay lại danh sách</a>
+      </div>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+    <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+    <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card mb-4">
+      <div class="card-header fw-bold">Thêm phòng chiếuu</div>
+      <div class="card-body">
+        <form asp-action="RoomCreate" method="post">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="cinemaId" value="@Model.Id" />
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Tên phòng</label>
+              <input name="Name" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Sức chứa</label>
+              <input name="Capacity" type="number" min="1" class="form-control" required />
+            </div>
+            <div class="col-md-3 d-flex align-items-center">
+              <div class="form-check">
+                <input name="IsActive" type="checkbox" class="form-check-input" value="true" checked />
+                <input name="IsActive" type="hidden" value="false" />
+                <label class="form-check-label">Trạng thái hoạt động</label>
+              </div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button type="submit" class="btn btn-primary">Thêm phòng</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header fw-bold">Danh sách phòng</div>
+      <div class="card-body">
+        @if (Model.Rooms != null && Model.Rooms.Any())
+        {
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead>
+              <tr>
+                <th>Tên phòng</th>
+                <th>Sức chứa</th>
+                <th>Trạng thái</th>
+                <th style="width: 250px">Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var room in Model.Rooms.OrderBy(r => r.Name))
+              {
+              <tr>
+                <td>@room.Name</td>
+                <td>@room.Capacity</td>
+                <td>
+                  @if (room.IsActive)
+                  {
+                  <span class="badge bg-success">Hoạt động</span>
+                  }
+                  else
+                  {
+                  <span class="badge bg-secondary">Tạm dừng</span>
+                  }
+                </td>
+                <td>
+                  <a asp-action="RoomDetails" asp-route-id="@room.Id" class="btn btn-sm btn-info">Xem ghế</a>
+                  <button class="btn btn-sm btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#editRoomModal-@room.Id">Sửa</button>
+                  <form asp-action="RoomDelete" asp-route-id="@room.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa phòng này?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+              <div class="modal fade" id="editRoomModal-@room.Id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Sửa phòng</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form asp-action="RoomUpdate" method="post">
+                      @Html.AntiForgeryToken()
+                      <input type="hidden" name="id" value="@room.Id" />
+                      <div class="modal-body">
+                        <div class="mb-3">
+                          <label class="form-label">Tên phòng</label>
+                          <input name="name" class="form-control" value="@room.Name" required />
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Sức chứa</label>
+                          <input name="capacity" type="number" min="1" class="form-control" value="@room.Capacity" required />
+                        </div>
+                        <div class="mb-3">
+                          <div class="form-check">
+                            <input name="isActive" type="checkbox" class="form-check-input" value="true" @(room.IsActive ? "checked" : "" ) />
+                            <input name="isActive" type="hidden" value="false" />
+                            <label class="form-check-label">Trạng thái hoạt động</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              }
+            </tbody>
+          </table>
+        </div>
+        }
+        else
+        {
+        <div class="text-muted">Chưa có phòng nào.</div>
+        }
+      </div>
+    </div>
+
+  </div>
+</div>

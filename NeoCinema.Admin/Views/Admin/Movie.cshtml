@@ -1,0 +1,80 @@
+﻿@model IEnumerable<NeoCinema.Core.Models.Movie>
+  @{
+  ViewData["Title"] = "Phim";
+  }
+
+  <div class="container">
+    <div class="page-inner">
+      <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+        <div>
+          <h3 class="fw-bold mb-3">Danh sách Phim</h3>
+        </div>
+        <div class="ms-auto py-2 py-md-0">
+          <a asp-action="MovieCreate" class="btn btn-primary">Thêm phim</a>
+        </div>
+      </div>
+
+      @if (!ViewData.ModelState.IsValid)
+      {
+      <div class="alert alert-danger">
+        @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+        <div>@err.ErrorMessage</div>
+        }
+      </div>
+      }
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Url Poster</th>
+              <th>Tiêu đề</th>
+              <th>Đạo diễn</th>
+              <th>Thể loại</th>
+              <th>Thời lượng</th>
+              <th>Phát hành</th>
+              <th>Trạng thái</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (Model != null && Model.Any())
+            {
+            var i = 1;
+            foreach (var m in Model)
+            {
+            <tr>
+              <td>@i</td>
+              <td style="height:100px">
+                <img src="@m.PosterUrl" alt="Poster" style="height:100px;width:80px; object-fit:cover;" />
+              </td>
+              <td>@m.Title</td>
+              <td>@m.Director</td>
+              <td>@m.Genre</td>
+              <td>@m.DurationMinutes phút</td>
+              <td>@m.ReleaseDate.ToString("dd/MM/yyyy")</td>
+              <td>@m.Status</td>
+              <td>
+                <a asp-action="MovieEdit" asp-route-id="@m.Id" class="btn btn-sm btn-warning">Sửa</a>
+                <form asp-action="MovieDelete" asp-route-id="@m.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa phim này?');">
+                  @Html.AntiForgeryToken()
+                  <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                </form>
+              </td>
+            </tr>
+            i++;
+            }
+            }
+            else
+            {
+            <tr>
+              <td colspan="7" class="text-center">Chưa có phim</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

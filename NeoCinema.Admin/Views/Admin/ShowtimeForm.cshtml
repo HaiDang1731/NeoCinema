@@ -1,0 +1,147 @@
+@model NeoCinema.Core.Models.Showtime
+
+@{
+var isEdit = Model != null && Model.Id > 0;
+ViewData["Title"] = isEdit ? "Sửa Lịch chiếu" : "Thêm Lịch chiếu";
+var actionName = isEdit ? "ShowtimeEdit" : "ShowtimeCreate";
+string FormatDateTime(DateTime dateTime)
+{
+return dateTime == default ? string.Empty : dateTime.ToString("dd/MM/yyyy hh:mm tt", new System.Globalization.CultureInfo("vi-VN"));
+}
+string FormatDate(DateTime date)
+{
+return date == default ? string.Empty : date.ToString("dd/MM/yyyy", new System.Globalization.CultureInfo("vi-VN"));
+}
+}
+
+<div class="container">
+  <div class="page-inner">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+      <div>
+        <h3 class="fw-bold mb-3">@ViewData["Title"]</h3>
+      </div>
+      <div class="ms-auto py-2 py-md-0">
+        <a asp-action="Showtime" class="btn btn-secondary">Quay lại</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <form asp-action="@actionName" method="post" class="row g-3" id="showtime-form">
+          @Html.AntiForgeryToken()
+          @if (isEdit)
+          {
+          <input type="hidden" asp-for="Id" />
+          }
+
+          <div asp-validation-summary="All" class="text-danger"></div>
+
+          <div class="col-md-6">
+            <label asp-for="MovieId" class="form-label">Phim</label>
+            <select asp-for="MovieId" class="form-select" asp-items="(SelectList)ViewBag.Movies"></select>
+            <span asp-validation-for="MovieId" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="RoomId" class="form-label">Phòng</label>
+            <select asp-for="RoomId" class="form-select" asp-items="(SelectList)ViewBag.Rooms"></select>
+            <span asp-validation-for="RoomId" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="StartTime" class="form-label"></label>
+            <input type="text" id="startTimeDisplay" class="form-control" placeholder="dd/MM/yyyy hh:mm SA/CH" value="@FormatDateTime(Model.StartTime)" />
+            <input type="hidden" asp-for="StartTime" id="startTime" />
+            <span asp-validation-for="StartTime" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="EndTime" class="form-label"></label>
+            <input type="text" id="endTimeDisplay" class="form-control" placeholder="dd/MM/yyyy hh:mm SA/CH" value="@FormatDateTime(Model.EndTime)" />
+            <input type="hidden" asp-for="EndTime" id="endTime" />
+            <span asp-validation-for="EndTime" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="ValidFrom" class="form-label"></label>
+            <input type="text" id="validFromDisplay" class="form-control" placeholder="dd/MM/yyyy" value="@FormatDate(Model.ValidFrom)" />
+            <input type="hidden" asp-for="ValidFrom" id="validFrom" />
+            <span asp-validation-for="ValidFrom" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="ValidTo" class="form-label"></label>
+            <input type="text" id="validToDisplay" class="form-control" placeholder="dd/MM/yyyy" value="@FormatDate(Model.ValidTo)" />
+            <input type="hidden" asp-for="ValidTo" id="validTo" />
+            <span asp-validation-for="ValidTo" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="TicketPrice" class="form-label"></label>
+            <input asp-for="TicketPrice" type="number" min="0" step="0.01" class="form-control" />
+            <span asp-validation-for="TicketPrice" class="text-danger"></span>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary" id="submitShowtime">@(isEdit ? "Lưu thay đổi" : "Tạo lịch")</button>
+            <a asp-action="Showtime" class="btn btn-outline-secondary ms-2">Hủy</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('showtime-form');
+    if (!form) return;
+
+    const startHidden = document.getElementById('startTime');
+    const endHidden = document.getElementById('endTime');
+    const validFromHidden = document.getElementById('validFrom');
+    const validToHidden = document.getElementById('validTo');
+
+    const startDisplay = document.getElementById('startTimeDisplay');
+    const endDisplay = document.getElementById('endTimeDisplay');
+    const validFromDisplay = document.getElementById('validFromDisplay');
+    const validToDisplay = document.getElementById('validToDisplay');
+
+    function parseDateTimeVi(value) {
+      if (!value) return null;
+      const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{1,2})\:(\d{2})\s*(SA|CH)?$/i);
+      if (!match) return null;
+      let [, dd, mm, yyyy, hh, min, ampm] = match;
+      let hour = parseInt(hh, 10);
+      if (ampm) {
+        ampm = ampm.toUpperCase();
+        if (ampm === 'CH' && hour < 12) hour += 12;
+        if (ampm === 'SA' && hour === 12) hour = 0;
+      }
+      return `${yyyy}-${mm}-${dd}T${hour.toString().padStart(2, '0')}:${min}`;
+    }
+
+    function parseDateVi(value) {
+      if (!value) return null;
+      const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!match) return null;
+      const [, dd, mm, yyyy] = match;
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    document.getElementById('submitShowtime').addEventListener('click', function(e) {
+      // Convert before native submit happens
+      const startIso = parseDateTimeVi(startDisplay.value);
+      const endIso = parseDateTimeVi(endDisplay.value);
+      const validFromIso = parseDateVi(validFromDisplay.value);
+      const validToIso = parseDateVi(validToDisplay.value);
+
+      if (startIso) startHidden.value = startIso;
+      if (endIso) endHidden.value = endIso;
+      if (validFromIso) validFromHidden.value = validFromIso;
+      if (validToIso) validToHidden.value = validToIso;
+
+      // Let the browser submit the form normally
+    });
+  })();
+</script>

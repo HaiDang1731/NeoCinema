@@ -1,0 +1,229 @@
+@model NeoCinema.Core.Models.Movie
+@{
+ViewData["Title"] = "Đặt vé - " + Model.Title;
+var showtimes = ViewBag.Showtimes as List<NeoCinema.Core.Models.Showtime> ?? new();
+  var cinemas = ViewBag.Cinemas as List<NeoCinema.Core.Models.Cinema> ?? new();
+    }
+
+    <!-- ==========Chọn Ghế Của Bạn========== -->
+    <section class="window-warning inActive">
+      <div class="lay"></div>
+      <div class="warning-item">
+        <h6 class="subtitle">Xin Chào! </h6>
+        <h4 class="title">Chọn Ghế Của Bạn</h4>
+        <div class="thumb">
+          <img src="/assets/images/movie/seat-plan.png" alt="movie">
+        </div>
+        <a asp-area="" asp-controller="Home" asp-action="MovieSeatPlan" asp-route-id="@Model.Id" class="custom-button seatPlanButton">Seat Plans<i class="fas fa-angle-right"></i></a>
+      </div>
+    </section>
+    <!-- ==========Chọn Ghế Của Bạn========== -->
+
+    <!-- ==========Banner-Section========== -->
+    <section class="details-banner hero-area bg_img" data-background="@(Model.BannerUrl ?? " /assets/images/banner/banner03.jpg")">
+      <div class="container">
+        <div class="details-banner-wrapper">
+          <div class="details-banner-content">
+            <h3 class="title">@Model.Title</h3>
+            <div class="tags">
+              <a href="#0">@Model.Language</a>
+              <a href="#0">@Model.Genre</a>
+              <a href="#0">@Model.DurationMinutes</a>
+              <a href="#0">@Model.ReleaseDate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==========Banner-Section========== -->
+
+    <!-- ==========Book-Section========== -->
+    <section class="book-section bg-one">
+      <div class="container">
+        <form class="ticket-search-form two">
+          <div class="form-group">
+            <div class="thumb">
+              <img src="/assets/images/ticket/city.png" alt="ticket">
+            </div>
+            <span class="type">Thành Phố</span>
+            <select class="select-bar" id="citySelect">
+              <option value="">Chọn thành phố</option>
+              @foreach (var cinema in cinemas.GroupBy(c => c.Region).Select(g => g.Key))
+              {
+              <option value="@cinema">@cinema</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="thumb">
+              <img src="/assets/images/ticket/date.png" alt="ticket">
+            </div>
+            <span class="type">Ngày</span>
+            <select class="select-bar" id="dateSelect">
+              <option value="">Chọn ngày</option>
+              @foreach (var date in showtimes.GroupBy(s => s.StartTime.Date).Select(g => g.Key).OrderBy(d => d))
+              {
+              <option value="@date.ToString(" yyyy-MM-dd")">@date.ToString("dd/MM/yyyy")</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="thumb">
+              <img src="/assets/images/ticket/cinema.png" alt="ticket">
+            </div>
+            <span class="type">Rạp</span>
+            <select class="select-bar" id="cinemaSelect">
+              <option value="">Chọn rạp</option>
+              @foreach (var cinema in cinemas)
+              {
+              <option value="@cinema.Id" data-city="@cinema.Region">@cinema.Name</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="thumb">
+              <img src="/assets/images/ticket/exp.png" alt="ticket">
+            </div>
+            <span class="type">Trải nghiệm</span>
+            <select class="select-bar" id="experienceSelect">
+              <option value="">Chọn trải nghiệm</option>
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+              <option value="IMAX">IMAX</option>
+              <option value="4DX">4DX</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- ==========Book-Section========== -->
+
+    <!-- ==========Movie-Section========== -->
+    <div class="ticket-plan-section padding-bottom padding-top">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 mb-5 mb-lg-0">
+            <ul class="seat-plan-wrapper bg-five" id="showtimesList">
+              @if (showtimes.Any())
+              {
+              @foreach (var cinemaGroup in showtimes.GroupBy(s => s.Room.CinemaId))
+              {
+              var cinema = showtimes.First(s => s.Room.CinemaId == cinemaGroup.Key).Room.Cinema;
+
+              <li>
+                <div class="movie-name">
+                  <a href="#0" class="name">
+                    <i class="fas fa-map-marker-alt"></i> @cinema.Name
+                  </a>
+                </div>
+                <div class="movie-schedule">
+                  @foreach (var showtime in cinemaGroup.OrderBy(s => s.StartTime))
+                  {
+                  <a href="/Home/MovieSeatPlan/@showtime.Id" class="item" data-showtime-id="@showtime.Id" data-cinema-id="@cinema.Id">
+                    @showtime.StartTime.ToString("HH:mm")
+                  </a>
+                  }
+                </div>
+              </li>
+              }
+              }
+              else
+              {
+              <li>
+                <div class="movie-name">
+                  <span><i class="fas fa-map-marker-alt"></i> Chưa có rạp nào</span>
+                </div>
+                <div class="movie-schedule">
+                  <div class="item">Chưa có lịch chiếu</div>
+                </div>
+              </li>
+              }
+            </ul>
+
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-10">
+            <div class="widget-1 widget-banner">
+              <div class="widget-1-body">
+                <a href="#0">
+                  <img src="/assets/images/sidebar/banner/banner03.jpg" alt="banner">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ==========Movie-Section========== -->
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const citySelect = document.getElementById('citySelect');
+        const cinemaSelect = document.getElementById('cinemaSelect');
+        const dateSelect = document.getElementById('dateSelect');
+        const showtimesList = document.getElementById('showtimesList');
+
+        // Filter cinemas based on selected city
+        citySelect.addEventListener('change', function() {
+          const selectedCity = this.value;
+          const cinemaOptions = cinemaSelect.querySelectorAll('option');
+
+          cinemaOptions.forEach(option => {
+            if (option.value === '') {
+              option.style.display = 'block';
+            } else {
+              const cinemaCity = option.getAttribute('data-city');
+              option.style.display = cinemaCity === selectedCity ? 'block' : 'none';
+            }
+          });
+
+          cinemaSelect.value = '';
+          filterShowtimes();
+        });
+
+        // Filter showtimes based on selections
+        function filterShowtimes() {
+          const selectedCinema = cinemaSelect.value;
+          const selectedDate = dateSelect.value;
+
+          const showtimeItems = showtimesList.querySelectorAll('li');
+
+          showtimeItems.forEach(item => {
+            const cinemaId = item.querySelector('[data-cinema-id]')?.getAttribute('data-cinema-id');
+            const showtimeItems = item.querySelectorAll('[data-showtime-id]');
+
+            let shouldShow = true;
+
+            if (selectedCinema && cinemaId !== selectedCinema) {
+              shouldShow = false;
+            }
+
+            if (selectedDate) {
+              // Filter by date logic can be added here
+              // For now, we'll show all showtimes for the selected cinema
+            }
+
+            item.style.display = shouldShow ? 'block' : 'none';
+          });
+        }
+
+        cinemaSelect.addEventListener('change', filterShowtimes);
+        dateSelect.addEventListener('change', filterShowtimes);
+
+        // Handle showtime selection
+        showtimesList.addEventListener('click', function(e) {
+          const showtimeItem = e.target.closest('[data-showtime-id]');
+          if (showtimeItem) {
+            // Remove active class from all items
+            showtimesList.querySelectorAll('.item').forEach(item => {
+              item.classList.remove('active');
+            });
+
+            // Add active class to selected item
+            showtimeItem.classList.add('active');
+
+            // You can add logic here to proceed to seat selection
+            console.log('Selected showtime ID:', showtimeItem.getAttribute('data-showtime-id'));
+          }
+        });
+      });
+    </script>

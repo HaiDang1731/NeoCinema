@@ -1,0 +1,164 @@
+﻿@model IEnumerable<NeoCinema.Core.Models.Ticket>
+
+  @{
+  ViewData["Title"] = "Quản lý vé";
+  }
+
+  <div class="container">
+    <div class="page-inner">
+      <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+        <div>
+          <h3 class="fw-bold mb-3">Danh sách vé đã bán</h3>
+          <p class="text-muted">Quản lý thông tin vé & thanh toán</p>
+        </div>
+        <div class="ms-auto py-2 py-md-0">
+          <span class="badge bg-info">Tổng: @Model.Count() vé</span>
+        </div>
+      </div>
+      <!-- 
+      @if (TempData["Error"] != null)
+      {
+      <div class="alert alert-danger">@TempData["Error"]</div>
+      }
+      @if (TempData["Success"] != null)
+      {
+      <div class="alert alert-success">@TempData["Success"]</div>
+      } -->
+
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+              <thead>
+                <tr>
+                  <th style="width:60px">Mã vé</th>
+                  <th>Khách hàng</th>
+                  <th>Phim</th>
+                  <th>Rạp - Phòng</th>
+                  <th>Thời gian</th>
+                  <th>Ghế</th>
+                  <th>Loại ghế</th>
+                  <th>Giá vé</th>
+                  <th>Thanh toán</th>
+                  <th>Ngày đặt</th>
+                  <th style="width:140px">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (Model != null && Model.Any())
+                {
+                foreach (var ticket in Model)
+                {
+                <tr>
+                  <td><span class="badge bg-primary">#@ticket.Id.ToString("D6")</span></td>
+                  <td>
+                    <div><strong>@ticket.Booking.User.FullName</strong></div>
+                    <small class="text-muted">@ticket.Booking.User.Email</small><br />
+                    <small class="text-muted">@ticket.Booking.User.PhoneNumber</small>
+                  </td>
+                  <td>
+                    <div><strong>@ticket.Booking.Showtime.Movie.Title</strong></div>
+                    <small class="text-muted">@ticket.Booking.Showtime.Movie.Language - 2D</small><br />
+                    <small class="text-muted">@ticket.Booking.Showtime.Movie.DurationMinutes phút</small>
+                  </td>
+                  <td>
+                    <div><strong>@ticket.Booking.Showtime.Room.Cinema.Name</strong></div>
+                    <small class="text-muted">Phòng @ticket.Booking.Showtime.Room.Name</small>
+                  </td>
+                  <td>
+                    <div><strong>@ticket.Booking.Showtime.StartTime.ToString("HH:mm")</strong></div>
+                    <small class="text-muted">@ticket.Booking.Showtime.StartTime.ToString("dd/MM/yyyy")</small>
+                  </td>
+                  <td><span class="badge bg-info">@ticket.Seat.Row@ticket.Seat.Number</span></td>
+                  <td>
+                    @switch (ticket.Seat.Type.ToString())
+                    {
+                    case "Standard":
+                    <span class="badge bg-primary">Thường</span>
+                    break;
+                    case "VIP":
+                    <span class="badge bg-warning text-dark">VIP</span>
+                    break;
+                    case "Couple":
+                    <span class="badge bg-danger">Đôi</span>
+                    break;
+                    default:
+                    <span class="badge bg-secondary">@ticket.Seat.Type</span>
+                    break;
+                    }
+                  </td>
+                  <td><strong class="text-success">@ticket.Price.ToString("N0") VNĐ</strong></td>
+                  <td>
+                    @switch (ticket.Booking.Payment.Status.ToString())
+                    {
+                    case "Pending":
+                    <span class="badge bg-warning text-dark">Chờ thanh toán</span>
+                    break;
+                    case "Success":
+                    <span class="badge bg-success">Đã thanh toán</span>
+                    break;
+                    case "Failed":
+                    <span class="badge bg-danger">Thất bại</span>
+                    break;
+                    default:
+                    <span class="badge bg-secondary">@ticket.Booking.Payment.Status</span>
+                    break;
+                    }
+                  </td>
+                  <td><small>@ticket.Booking.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small></td>
+                  <td>
+                    <a href="@Url.Action(" BookingConfirmation", "Home" , new { bookingId=ticket.Booking.Id })" class="btn btn-sm btn-info" target="_blank" title="Xem chi tiết">
+                      <i class="fas fa-eye"></i>
+                    </a>
+                    @if (ticket.Booking.Payment.Status.ToString() == "Pending")
+                    {
+                    <button class="btn btn-sm btn-warning" onclick="markAsPaid(@ticket.Booking.Id)" title="Đánh dấu đã thanh toán">
+                      <i class="fas fa-check"></i>
+                    </button>
+                    }
+                  </td>
+                </tr>
+                }
+                }
+                else
+                {
+                <tr>
+                  <td colspan="11" class="text-center">Chưa có vé nào</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function markAsPaid(bookingId) {
+      if (confirm('Bạn có chắc chắn muốn đánh dấu đơn hàng này đã thanh toán?')) {
+        fetch('@Url.Action("MarkAsPaid", "Admin")', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            },
+            body: JSON.stringify({
+              bookingId: bookingId
+            })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              location.reload();
+            } else {
+              alert('Có lỗi xảy ra: ' + data.message);
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Có lỗi xảy ra khi cập nhật trạng thái thanh toán');
+          });
+      }
+    }
+  </script>

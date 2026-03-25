@@ -1,0 +1,132 @@
+@model IEnumerable<NeoCinema.Core.Models.Movie>
+@{
+    var nowShowing = ViewBag.NowShowing as List<NeoCinema.Core.Models.Movie>;
+    var upcoming = ViewBag.Upcoming as List<NeoCinema.Core.Models.Movie>;
+}
+
+<style>
+    .movie-section .tab-area .item,
+    .movie-section .tab-area .movie-grid {
+        height: 100%;
+    }
+
+    .movie-section .movie-thumb.c-thumb img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .movie-section .movie-content.bg-one {
+        min-height: 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .movie-section .movie-content .title {
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+        .movie-section .movie-content .title a {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 2.6em;
+        }
+</style>
+<section class="movie-section padding-top padding-bottom">
+    <div class="container">
+        <div class="tab">
+            <div class="section-header-2">
+                <div class="left">
+                    <h2 class="title">Phim</h2>
+                    <p>Đừng bỏ lỡ những bộ phim này hôm nay .</p>
+                </div>
+                <ul class="tab-menu">
+                    <li class="active">
+                        Phim Đang Chiếu
+                    </li>
+                    <li>
+                        Phim Sắp Chiếu
+                    </li>
+                </ul>
+            </div>
+            <div class="tab-area mb-30-none">
+                <div class="tab-item active">
+                    <div class="owl-carousel owl-theme tab-slider">
+                        @foreach (var m in nowShowing)
+                        {
+                            <div class="item">
+                                <div class="movie-grid">
+                                    <div class="movie-thumb c-thumb">
+                                        <a href="/Home/MovieDetail/@m.Id">
+                                            <img src="@(!string.IsNullOrWhiteSpace(m.PosterUrl) ? m.PosterUrl : " /assets/images/movie/movie01.jpg")" alt="movie">
+                                        </a>
+                                    </div>
+                                    <div class="movie-content bg-one">
+                                        <h5 class="title m-0">
+                                            <a href="/Home/MovieDetail/@m.Id">@m.Title</a>
+                                        </h5>
+                                        <ul class="movie-rating-percent">
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="/assets/images/movie/tomato.png" alt="movie">
+                                                </div>
+                                                <span class="content">@m.Genre</span>
+                                            </li>
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="/assets/images/movie/cake.png" alt="movie">
+                                                </div>
+                                                <span class="content">@m.DurationMinutes phút</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="tab-item">
+                    <div class="owl-carousel owl-theme tab-slider">
+                        @foreach (var m in upcoming)
+                        {
+                            <div class="item">
+                                <div class="movie-grid">
+                                    <div class="movie-thumb c-thumb">
+                                        <a href="/Home/MovieDetail/@m.Id">
+                                            <img src="@(!string.IsNullOrWhiteSpace(m.PosterUrl) ? m.PosterUrl : " /assets/images/movie/movie02.jpg")" alt="movie">
+                                        </a>
+                                    </div>
+                                    <div class="movie-content bg-one">
+                                        <h5 class="title m-0">
+                                            <a href="/Home/MovieDetail/@m.Id">@m.Title</a>
+                                        </h5>
+                                        <ul class="movie-rating-percent">
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="/assets/images/movie/tomato.png" alt="movie">
+                                                </div>
+                                                <span class="content">@m.Genre</span>
+                                            </li>
+                                            <li>
+                                                <div class="thumb">
+                                                    <img src="/assets/images/movie/cake.png" alt="movie">
+                                                </div>
+                                                <span class="content">Khởi chiếu: @m.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,386 @@
+@model NeoCinema.Core.Models.Room
+
+@{
+ViewData["Title"] = "Chi tiết phòng";
+}
+
+<div class="container">
+  <div class="page-inner">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+      <div>
+        <h3 class="fw-bold mb-1">Phòng: @Model.Name</h3>
+        <div class="text-muted">Rạp: @Model.Cinema?.Name • Sức chứa: @Model.Capacity</div>
+      </div>
+      <div class="ms-auto py-2 py-md-0">
+        <a asp-action="CinemaDetails" asp-route-id="@Model.CinemaId" class="btn btn-secondary">Về danh sách phòng</a>
+      </div>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+    <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+    <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header fw-bold">Thao tác tạo ghế</div>
+          <div class="card-body">
+            <div class="row g-2">
+              <!-- Box: Tạo 1 ghế -->
+              <div class="col-12">
+                <div class="border rounded p-3 h-100">
+                  <div class="fw-bold mb-2">Thêm 1 ghế</div>
+                  <form asp-action="SeatCreate" method="post" class="row g-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="roomId" value="@Model.Id" />
+                    <div class="col-md-4">
+                      <label class="form-label">Hàng</label>
+                      <input name="Row" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Số</label>
+                      <input name="Number" type="number" min="1" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Loại ghế</label>
+                      <select name="Type" class="form-select">
+                        @foreach (var t in (System.Array)ViewBag.SeatTypes)
+                        {
+                        <option value="@t">@t</option>
+                        }
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                      <button type="submit" class="btn btn-outline-primary">Thêm ghế</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <!-- Box: Tạo ghế hàng loạt -->
+              <div class="col-12">
+                <div class="border rounded p-3 h-100">
+                  <div class="fw-bold mb-2">Tạo ghế hàng loạt</div>
+                  <form asp-action="SeatGenerateBulk" method="post" class="row g-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="roomId" value="@Model.Id" />
+                    <div class="col-md-4">
+                      <label class="form-label">Từ hàng</label>
+                      <input name="fromRow" class="form-control" placeholder="A" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Đến hàng</label>
+                      <input name="toRow" class="form-control" placeholder="D" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Số bắt đầu</label>
+                      <input name="startNumber" type="number" min="1" value="1" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Số ghế mỗi hàng</label>
+                      <input name="seatsPerRow" type="number" min="1" value="10" class="form-control" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Loại ghế</label>
+                      <select name="type" class="form-select">
+                        @foreach (var t in (System.Array)ViewBag.SeatTypes)
+                        {
+                        <option value="@t">@t</option>
+                        }
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                      <button type="submit" class="btn btn-success">Tạo ghế hàng loạt</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải giữ nguyên -->
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header fw-bold">Thao tác theo hàng</div>
+          <div class="card-body">
+            <div class="row g-2">
+              <!-- Box: Thêm toàn bộ 1 hàng -->
+              <div class="col-12">
+                <div class="border rounded p-3 h-100">
+                  <div class="fw-bold mb-2">Thêm toàn bộ 1 hàng</div>
+                  <form asp-action="SeatCreateRow" method="post" class="row g-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="roomId" value="@Model.Id" />
+                    <div class="col-4">
+                      <label class="form-label">Hàng</label>
+                      <input name="row" class="form-control" placeholder="A" required />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label">Số bắt đầu</label>
+                      <input name="startNumber" type="number" min="1" value="1" class="form-control" required />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label">Số ghế</label>
+                      <input name="seatsPerRow" type="number" min="1" value="10" class="form-control" required />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Loại ghế</label>
+                      <select name="type" class="form-select">
+                        @foreach (var t in (System.Array)ViewBag.SeatTypes)
+                        {
+                        <option value="@t">@t</option>
+                        }
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                      <button type="submit" class="btn btn-outline-primary">Thêm hàng</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Box: Xóa toàn bộ 1 hàng -->
+              <div class="col-12 py-5">
+                <div class="border rounded p-3 h-100">
+                  <div class="fw-bold mb-2">Xóa toàn bộ 1 hàng</div>
+                  <form asp-action="SeatDeleteRow" method="post" class="row g-2" onsubmit="return confirm('Xóa toàn bộ ghế của hàng này?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="roomId" value="@Model.Id" />
+                    <div class="col-6">
+                      <label class="form-label">Hàng</label>
+                      <input name="row" class="form-control" placeholder="A" required />
+                    </div>
+                    <div class="col-6 d-flex align-items-end">
+                      <button type="submit" class="btn btn-outline-danger w-100">Xóa hàng</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header fw-bold">Sơ đồ ghế</div>
+      <div class="card-body">
+        <style>
+          .seat-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+          }
+
+          .seat-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+
+          .seat {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin: 4px;
+            border: 1px solid #ced4da;
+          }
+
+          .seat.standard {
+            background: rgb(89, 139, 188);
+          }
+
+          .seat.vip {
+            background: rgb(199, 150, 90);
+          }
+
+          .seat.couple {
+            background: rgb(225, 120, 218);
+          }
+
+          .seat.unavailable {
+            background: rgb(151, 153, 155);
+            color: #6c757d;
+            text-decoration: line-through;
+          }
+
+          .seat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+          }
+
+          .seat-row-label {
+            width: 40px;
+            text-align: right;
+            margin-right: 8px;
+            font-weight: 600;
+          }
+
+          .seat-row-seats {
+            display: flex;
+            flex-wrap: wrap;
+          }
+
+          .seat-map {
+            max-height: 520px;
+            overflow: auto;
+            border: 1px dashed #e9ecef;
+            padding: 12px;
+            border-radius: 8px;
+          }
+
+          .seat-item {
+            cursor: pointer;
+            user-select: none;
+          }
+        </style>
+
+        <div class="seat-legend">
+          <div class="seat-legend-item">
+            <div class="seat standard"></div><span>Standard</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="seat vip"></div><span>VIP</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="seat couple"></div><span>Couple</span>
+          </div>
+          <div class="seat-legend-item">
+            <div class="seat unavailable"></div><span>Không khả dụng</span>
+          </div>
+        </div>
+
+        @if (Model.Seats != null && Model.Seats.Any())
+        {
+        var rows = Model.Seats
+        .OrderBy(s => s.Row)
+        .ThenBy(s => s.Number)
+        .GroupBy(s => s.Row)
+        .ToList();
+
+        <div class="seat-map">
+          @foreach (var row in rows)
+          {
+          <div class="seat-row">
+            <div class="seat-row-label">@row.Key</div>
+            <div class="seat-row-seats">
+              @foreach (var seat in row)
+              {
+              var typeClass = seat.Type.ToString().ToLower();
+              var unavailable = seat.IsAvailable ? "" : "unavailable";
+              <div class="seat @typeClass @unavailable seat-item" title="@($" Hàng {seat.Row} - Số {seat.Number} - {seat.Type}")" data-id="@seat.Id" data-row="@seat.Row" data-number="@seat.Number" data-type="@seat.Type" data-available="@seat.IsAvailable.ToString().ToLower()">
+                @seat.Number
+              </div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+        }
+        else
+        {
+        <div class="text-muted">Chưa có ghế</div>
+        }
+      </div>
+    </div>
+
+    <div class="modal fade" id="seatEditModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Cập nhật ghế</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="seatEditForm" asp-action="SeatUpdate" method="post" class="row g-3">
+              @Html.AntiForgeryToken()
+              <input type="hidden" name="id" id="seat-id" />
+              <div class="col-md-4">
+                <label class="form-label">Hàng</label>
+                <input name="row" id="seat-row" class="form-control" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Số</label>
+                <input name="number" id="seat-number" type="number" min="1" class="form-control" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Loại ghế</label>
+                <select name="type" id="seat-type" class="form-select">
+                  @foreach (var t in (System.Array)ViewBag.SeatTypes)
+                  {
+                  <option value="@t">@t</option>
+                  }
+                </select>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="seat-available" name="isAvailable" value="true" />
+                  <label class="form-check-label" for="seat-available">Khả dụng</label>
+                </div>
+              </div>
+              <div class="col-12 d-flex justify-content-between">
+                <button type="button" class="btn btn-danger" id="seat-delete-btn">Xóa ghế</button>
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+              </div>
+            </form>
+            <form id="seatDeleteForm" asp-action="SeatDelete" method="post" class="d-none">
+              @Html.AntiForgeryToken()
+              <input type="hidden" name="id" id="seat-delete-id" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const modalEl = document.getElementById('seatEditModal');
+        const seatId = document.getElementById('seat-id');
+        const seatRow = document.getElementById('seat-row');
+        const seatNumber = document.getElementById('seat-number');
+        const seatType = document.getElementById('seat-type');
+        const seatAvailable = document.getElementById('seat-available');
+        const seatDeleteId = document.getElementById('seat-delete-id');
+        const seatDeleteBtn = document.getElementById('seat-delete-btn');
+
+        document.querySelectorAll('.seat-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-id');
+            const row = el.getAttribute('data-row');
+            const number = el.getAttribute('data-number');
+            const type = el.getAttribute('data-type');
+            const available = el.getAttribute('data-available') === 'True' || el.getAttribute('data-available') === 'true';
+
+            seatId.value = id;
+            seatRow.value = row;
+            seatNumber.value = number;
+            seatType.value = type;
+            seatAvailable.checked = available;
+            seatDeleteId.value = id;
+
+            const bsModal = new bootstrap.Modal(modalEl);
+            bsModal.show();
+          });
+        });
+
+        seatDeleteBtn?.addEventListener('click', () => {
+          if (confirm('Xóa ghế này?')) {
+            document.getElementById('seatDeleteForm').submit();
+          }
+        });
+      })();
+    </script>
+  </div>
+</div>

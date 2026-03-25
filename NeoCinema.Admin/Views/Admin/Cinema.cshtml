@@ -1,0 +1,73 @@
+﻿@model IEnumerable<NeoCinema.Core.Models.Cinema>
+  @{
+  ViewData["Title"] = "Cinema";
+  }
+
+  <div class="container">
+    <div class="page-inner">
+      <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+        <div>
+          <h3 class="fw-bold mb-3">Danh sách Rạp chiếu</h3>
+        </div>
+        <div class="ms-auto py-2 py-md-0">
+          <a asp-action="CinemaCreate" class="btn btn-primary">Thêm rạp mới</a>
+        </div>
+      </div>
+
+      @if (!ViewData.ModelState.IsValid)
+      {
+      <div class="alert alert-danger">
+        @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+        <div>@err.ErrorMessage</div>
+        }
+      </div>
+      }
+
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tên Rạp Chiếu</th>
+            <th>Khu Vực</th>
+            <th>Địa Chỉ</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (Model != null && Model.Any())
+          {
+          var index = 1;
+          foreach (var c in Model)
+          {
+          <tr>
+            <td>@index</td>
+            <td>@c.Name</td>
+            <td>@c.Region</td>
+            <td>@c.Address</td>
+            <td>
+              @(c.IsActive ? "Đang hoạt động" : "Ngừng hoạt động")
+            </td>
+            <td>
+              <a asp-action="CinemaDetails" asp-route-id="@c.Id" class="btn btn-sm btn-info">Chi Tiết</a>
+              <a asp-action="CinemaEdit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Sửa</a>
+              <form asp-action="CinemaDelete" asp-route-id="@c.Id" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Xác nhận xóa rạp này?');">Xóa</button>
+              </form>
+            </td>
+          </tr>
+          index++;
+          }
+          }
+          else
+          {
+          <tr>
+            <td colspan="6" class="text-center">Chưa có dữ liệu</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>

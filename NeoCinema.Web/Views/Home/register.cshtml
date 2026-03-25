@@ -1,0 +1,79 @@
+@{
+ViewData["Title"] = "Đăng ký";
+Layout = "_AuthLayout";
+}
+
+<section class="account-section bg_img" data-background="assets/images/account/account-bg.jpg">
+  <div class="container">
+    <div class="padding-top padding-bottom">
+      <div class="account-area">
+        <div class="section-header-3">
+          <span class="cate">Xin Chào</span>
+          <h2 class="title">to NeoCinema </h2>
+        </div>
+        <form class="account-form" method="post" asp-action="Register">
+          @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+          {
+          <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+          }
+          @if (!string.IsNullOrEmpty(ViewBag.SuccessMessage))
+          {
+          <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+          }
+          <div class="form-group">
+            <label for="Username">Tên đăng nhập<span>*</span></label>
+            <input type="text" name="username" placeholder="Enter Your Username" id="Username" required>
+          </div>
+          <div class="form-group">
+            <label for="FullName">Họ và tên<span>*</span></label>
+            <input type="text" name="fullName" placeholder="Enter Your Name" id="FullName" required>
+          </div>
+          <div class="form-group">
+            <label for="PhoneNumber">Số điện thoại<span>*</span></label>
+            <input type="text" name="phoneNumber" placeholder="Enter Your PhoneNumber" id="PhoneNumber" required>
+          </div>
+          <div class="form-group">
+            <label for="email1">Email<span>*</span></label>
+            <input type="email" name="email" placeholder="Enter Your Email" id="email1" required>
+          </div>
+          <div class="form-group">
+            <label for="pass1">Mật khẩu<span>*</span></label>
+            <input type="password" name="password" placeholder="Password" id="pass1" required>
+          </div>
+          <div class="form-group">
+            <label for="pass2">Xác nhận mật khẩu<span>*</span></label>
+            <input type="password" name="confirmPassword" placeholder="Password" id="pass2" required>
+          </div>
+          <div class="form-group checkgroup">
+            <input type="checkbox" id="bal" required checked>
+            <label for="bal">Tôi đồng ý với <a href="#0">Điều khoản và điều kiện</a> và <a href="#0">Phí dịch vụ</a></label>
+          </div>
+          <div class="form-group text-center">
+            <input type="submit" value="Sign Up">
+          </div>
+        </form>
+        <div class="option">
+          Đã có tài khoản? <a asp-area="" asp-controller="Home" asp-action="Login">Đăng nhập</a>
+        </div>
+        <div class="or"><span>Or</span></div>
+        <ul class="social-icons">
+          <li>
+            <a href="#0">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#0" class="active">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#0">
+              <i class="fab fa-google"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,130 @@
+@model NeoCinema.Core.Models.User
+
+@{
+ViewData["Title"] = "Trang cá nhân";
+}
+
+<!-- ==========Page-Title========== -->
+<section class="page-title bg-one">
+  <div class="container">
+    <div class="page-title-area">
+      <div class="item">
+        <h3 class="title">Trang cá nhân</h3>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ==========Page-Title========== -->
+
+<!-- ==========Profile-Section========== -->
+<div class="profile-section padding-bottom padding-top" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); min-height: 100vh; padding: 40px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Profile Header -->
+        <div class="profile-header" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 40px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); text-align: center;">
+          <div class="profile-avatar" style="width: 120px; height: 120px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 48px; margin: 0 auto 20px;">
+            @Model.FullName?.Substring(0, 1).ToUpper()
+          </div>
+          <h2 style="color: #fff; font-weight: 700; margin-bottom: 10px;">@Model.FullName</h2>
+          <p style="color: #a0a0a0; font-size: 16px; margin-bottom: 20px;">Thành viên từ @Model.CreatedAt.ToString("MM/yyyy")</p>
+          <a href="/Profile/Edit" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px 30px; border-radius: 25px; color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+            <i class="fas fa-edit" style="margin-right: 8px;"></i>
+            Chỉnh sửa thông tin
+          </a>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="profile-info" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h4 style="color: #fff; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-user" style="margin-right: 10px; color: #667eea;"></i>
+            Thông tin cá nhân
+          </h4>
+
+          <div class="info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div class="info-item">
+              <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Họ và tên</label>
+              <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                @Model.FullName
+              </div>
+            </div>
+
+            <div class="info-item">
+              <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Email</label>
+              <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                @Model.Email
+              </div>
+            </div>
+
+            <div class="info-item">
+              <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Số điện thoại</label>
+              <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                @Model.PhoneNumber
+              </div>
+            </div>
+
+            <div class="info-item">
+              <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Mã khách hàng</label>
+              <div style="color: #667eea; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(102, 126, 234, 0.1); border-radius: 10px; border: 1px solid rgba(102, 126, 234, 0.3);">
+                #@Model.Id
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h4 style="color: #fff; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-bolt" style="margin-right: 10px; color: #ffc107;"></i>
+            Thao tác nhanh
+          </h4>
+
+          <div class="actions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <a href="/Booking/History" class="action-card" style="display: block; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+              <div style="text-align: center;">
+                <i class="fas fa-history" style="font-size: 24px; color: #ffc107; margin-bottom: 10px;"></i>
+                <h6 style="color: #fff; font-weight: 600; margin-bottom: 5px;">Lịch sử đặt vé</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Xem lịch sử đặt vé</p>
+              </div>
+            </a>
+
+            <a href="/Booking/MyBookings" class="action-card" style="display: block; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+              <div style="text-align: center;">
+                <i class="fas fa-ticket-alt" style="font-size: 24px; color: #17a2b8; margin-bottom: 10px;"></i>
+                <h6 style="color: #fff; font-weight: 600; margin-bottom: 5px;">Vé của tôi</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Quản lý vé đã đặt</p>
+              </div>
+            </a>
+
+            <a href="/Settings" class="action-card" style="display: block; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+              <div style="text-align: center;">
+                <i class="fas fa-cog" style="font-size: 24px; color: #6c757d; margin-bottom: 10px;"></i>
+                <h6 style="color: #fff; font-weight: 600; margin-bottom: 5px;">Cài đặt</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Tùy chỉnh tài khoản</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==========Profile-Section========== -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Hover effects for action cards
+    const actionCards = document.querySelectorAll('.action-card');
+    actionCards.forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+        this.style.background = 'rgba(255, 255, 255, 0.15)';
+      });
+
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.background = 'rgba(255, 255, 255, 0.1)';
+      });
+    });
+  });
+</script>

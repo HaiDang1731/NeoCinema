@@ -1,0 +1,365 @@
+    <!-- ==========Banner-Section========== -->
+    <section class="details-banner hero-area bg_img seat-plan-banner" data-background="assets/images/banner/banner04.jpg">
+      <div class="container">
+        <div class="details-banner-wrapper">
+          <div class="details-banner-content style-two">
+            <h3 class="title">@Model.Movie.Title</h3>
+            <div class="tags">
+              <a href="#0">@Model.Room.Name</a>
+              <a href="#0">@Model.Movie.Language - 2D</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==========Banner-Section========== -->
+
+    <!-- ==========Page-Title========== -->
+    <section class="page-title bg-one">
+      <div class="container">
+        <div class="page-title-area">
+          <div class="item md-order-1">
+            <a href="javascript:void(0)" class="custom-button back-button" onclick="history.back()">
+              <i class="flaticon-double-right-arrows-angles"></i>Quay lại
+            </a>
+          </div>
+          <div class="item date-item">
+            <span class="date">@Model.StartTime.ToString("HH:mm - dd/MM/yyyy")</span>
+          </div>
+          <!-- thời gian chờ thanh toán -->
+          <div class="item">
+            <h5 class="title"><span id="countdown">10:00</span></h5>
+            <p>Thời gian giữ vé</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==========Page-Title========== -->
+
+    <!-- ==========Movie-Section========== -->
+    <div class="checkout-page" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); min-height: 100vh; padding: 40px 0;">
+      <div class="container">
+        <!-- Header -->
+        <div class="checkout-header text-center mb-5">
+          <h2 style="color: #fff; font-weight: 700; font-size: 2.5rem; margin-bottom: 10px;">🎬 Thanh Toán Vé Xem Phim</h2>
+          <p style="color: #a0a0a0; font-size: 1.1rem;">Hoàn tất đơn hàng của bạn</p>
+        </div>
+
+        <div class="row">
+          <!-- Cột trái - Thông tin khách hàng -->
+          <div class="col-lg-8">
+            <!-- Thông tin khách hàng -->
+            <div class="checkout-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+              <div class="card-header" style="display: flex; align-items: center; margin-bottom: 25px;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                  <i class="fas fa-user" style="color: white; font-size: 18px;"></i>
+                </div>
+                <h4 style="color: #fff; font-weight: 600; margin: 0;">Thông tin khách hàng</h4>
+              </div>
+
+              <div class="user-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="info-item">
+                  <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Họ và tên</label>
+                  <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                    @Model.User.FullName
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Email</label>
+                  <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                    @Model.User.Email
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Số điện thoại</label>
+                  <div style="color: #fff; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                    @Model.User.PhoneNumber
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <label style="color: #a0a0a0; font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block;">Mã khách hàng</label>
+                  <div style="color: #667eea; font-size: 16px; font-weight: 600; padding: 12px 16px; background: rgba(102, 126, 234, 0.1); border-radius: 10px; border: 1px solid rgba(102, 126, 234, 0.3);">
+                    #@Model.User.Id
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phương thức thanh toán -->
+            <form id="paymentForm" asp-action="ProcessPayment" method="post">
+              <input type="hidden" name="showtimeId" value="@Model.Showtime.Id" />
+              @{
+              var seatIdList = new List<string>();
+                foreach (var seat in Model.SelectedSeats)
+                {
+                seatIdList.Add(seat.Id.ToString());
+                }
+                var seatIds = string.Join(",", seatIdList);
+                }
+                <input type="hidden" name="seatIds" value="@seatIds" />
+                <input type="hidden" name="paymentMethod" id="selectedPaymentMethod" value="vietqr" />
+
+                <div class="checkout-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+                  <div class="card-header" style="display: flex; align-items: center; margin-bottom: 25px;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                      <i class="fas fa-credit-card" style="color: white; font-size: 18px;"></i>
+                    </div>
+                    <h4 style="color: #fff; font-weight: 600; margin: 0;">Phương thức thanh toán</h4>
+                  </div>
+
+                  <div class="payment-methods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <label class="payment-option" style="cursor: pointer;">
+                      <input type="radio" name="paymentMethod" value="vietqr" checked style="display: none;">
+                      <div class="payment-card" style="border: 2px solid #667eea; border-radius: 15px; padding: 20px; background: rgba(102, 126, 234, 0.1); display: flex; align-items: center; gap: 15px; transition: all 0.3s ease;">
+                        <div style="color: #667eea; font-size: 24px;">✓</div>
+                        <div>
+                          <div style="color: #fff; font-weight: 600; font-size: 16px;">VietQR</div>
+                          <div style="color: #a0a0a0; font-size: 12px;">Quét mã QR</div>
+                        </div>
+                      </div>
+                    </label>
+
+
+                    <label class="payment-option" style="cursor: pointer;">
+                      <input type="radio" name="paymentMethod" value="viettel" style="display: none;">
+                      <div class="payment-card" style="border: 2px solid #666; border-radius: 15px; padding: 20px; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; gap: 15px; transition: all 0.3s ease;">
+                        <div style="color: #666; font-size: 24px;">○</div>
+                        <div>
+                          <div style="color: #fff; font-weight: 600; font-size: 16px;">Viettel Money</div>
+                          <div style="color: #a0a0a0; font-size: 12px;">Ví điện tử</div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Nút thanh toán -->
+                <div class="checkout-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+                  <button type="submit" id="paymentButton" class="payment-button" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 18px; font-size: 18px; font-weight: 700; color: white; border-radius: 15px; cursor: pointer; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;">
+                    <i class="fas fa-lock" style="margin-right: 10px;"></i>
+                    <span id="paymentButtonText">Thanh Toán An Toàn</span>
+                  </button>
+                </div>
+
+                <!-- Lưu ý -->
+                <div class="checkout-card" style="background: rgba(255, 193, 7, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 20px; padding: 25px; box-shadow: 0 8px 32px rgba(255, 193, 7, 0.1);">
+                  <div style="display: flex; align-items: flex-start; gap: 15px;">
+                    <div style="width: 40px; height: 40px; background: rgba(255, 193, 7, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <i class="fas fa-exclamation-triangle" style="color: #ffc107; font-size: 18px;"></i>
+                    </div>
+                    <div>
+                      <h5 style="color: #ffc107; font-weight: 600; margin-bottom: 10px; font-size: 16px;">Lưu ý quan trọng</h5>
+                      <p style="color: #fff; margin: 0; font-size: 14px; line-height: 1.6;">
+                        Không mua vé cho trẻ em dưới 13 tuổi đối với các suất chiếu phim kết thúc sau 22h00 và không mua vé cho trẻ em dưới 16 tuổi đối với các suất chiếu phim kết thúc sau 23h00.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+            </form>
+          </div>
+
+          <!-- Cột phải - Tóm tắt đơn hàng -->
+          <div class="col-lg-4">
+            <div class="checkout-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); position: sticky; top: 20px;">
+              <div class="card-header" style="display: flex; align-items: center; margin-bottom: 25px;">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                  <i class="fas fa-ticket-alt" style="color: white; font-size: 18px;"></i>
+                </div>
+                <h4 style="color: #fff; font-weight: 600; margin: 0;">Tóm tắt đơn hàng</h4>
+              </div>
+
+              <!-- Thông tin phim -->
+              <div class="movie-info" style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <h5 style="color: #fff; font-weight: 600; font-size: 18px; margin-bottom: 10px; line-height: 1.3;">@Model.Movie.Title</h5>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+                  <span style="background: rgba(102, 126, 234, 0.2); color: #667eea; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">@Model.Movie.Language</span>
+                  <span style="background: rgba(79, 70, 229, 0.2); color: #4f46e5; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;">2D</span>
+                </div>
+                <div style="color: #a0a0a0; font-size: 14px; margin-bottom: 5px;">
+                  <i class="fas fa-clock" style="margin-right: 8px;"></i>@Model.StartTime.ToString("HH:mm") - @Model.StartTime.ToString("dd/MM/yyyy")
+                </div>
+
+                <div style="color: #a0a0a0; font-size: 14px;">
+                  <i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i>@Model.Room.Cinema.Name - Phòng @Model.Room.Name
+                </div>
+              </div>
+
+              <!-- Ghế đã chọn -->
+              <div class="seats-info" style="margin-bottom: 25px;">
+                <h6 style="color: #fff; font-weight: 600; margin-bottom: 15px; font-size: 16px;">Ghế đã chọn</h6>
+
+                @{
+                var seatPrices = new Dictionary<string, decimal>
+                  {
+                  { "Standard", 80000 },
+                  { "VIP", 85000 },
+                  { "Couple", 90000 }
+                  };
+                  decimal totalAmount = 0;
+                  }
+
+                  @foreach (var seat in Model.SelectedSeats)
+                  {
+                  var seatPrice = seatPrices.ContainsKey(seat.Type.ToString()) ? seatPrices[seat.Type.ToString()] : 80000;
+                  totalAmount += seatPrice;
+
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div>
+                      <div style="color: #fff; font-weight: 600; font-size: 14px;">Ghế @seat.Row@seat.Number</div>
+                      <div style="color: #a0a0a0; font-size: 12px;">@seat.Type</div>
+                    </div>
+                    <div style="color: #4facfe; font-weight: 700; font-size: 16px;">@seatPrice.ToString("N0")₫</div>
+                  </div>
+                  }
+              </div>
+
+              <!-- Chi phí -->
+              <div class="cost-breakdown" style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: #a0a0a0; font-size: 14px;">
+                  <span>Thanh toán:</span>
+                  <span>@totalAmount.ToString("N0")₫</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: #a0a0a0; font-size: 14px;">
+                  <span>Phí dịch vụ:</span>
+                  <span>0₫</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 20px; color: #fff; padding-top: 15px; border-top: 2px solid rgba(255, 255, 255, 0.1);">
+                  <span>Tổng cộng:</span>
+                  <span style="color: #4facfe;">@totalAmount.ToString("N0")₫</span>
+                </div>
+              </div>
+
+              <!-- Nút quay lại -->
+              <a href="javascript:void(0)" onclick="history.back()" style="display: block; width: 100%; background: rgba(255, 255, 255, 0.1); color: #fff; text-align: center; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s ease;">
+                <i class="fas fa-arrow-left" style="margin-right: 8px;"></i>
+                Quay lại
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ==========Movie-Section========== -->
+
+    <script>
+      // Xử lý chọn phương thức thanh toán
+      document.addEventListener('DOMContentLoaded', function() {
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const paymentForm = document.getElementById('paymentForm');
+        const selectedPaymentMethod = document.getElementById('selectedPaymentMethod');
+        const paymentButton = document.getElementById('paymentButton');
+        const paymentButtonText = document.getElementById('paymentButtonText');
+
+        paymentOptions.forEach(option => {
+          option.addEventListener('click', function() {
+            // Bỏ chọn tất cả
+            paymentOptions.forEach(opt => {
+              const card = opt.querySelector('.payment-card');
+              const radio = opt.querySelector('input[type="radio"]');
+              card.style.borderColor = '#666';
+              card.style.background = 'rgba(255, 255, 255, 0.05)';
+              card.querySelector('div:first-child').textContent = '○';
+              card.querySelector('div:first-child').style.color = '#666';
+            });
+
+            // Chọn option hiện tại
+            const card = this.querySelector('.payment-card');
+            const radio = this.querySelector('input[type="radio"]');
+            const method = radio.value;
+
+            // Cập nhật phương thức thanh toán được chọn
+            selectedPaymentMethod.value = method;
+
+            // Thiết lập màu sắc theo phương thức
+            let borderColor, backgroundColor, buttonText;
+            switch (method) {
+              case 'vietqr':
+                borderColor = '#667eea';
+                backgroundColor = 'rgba(102, 126, 234, 0.1)';
+                buttonText = 'Thanh Toán VietQR';
+                break;
+              case 'viettel':
+                borderColor = '#f59e0b';
+                backgroundColor = 'rgba(245, 158, 11, 0.1)';
+                buttonText = 'Thanh Toán Viettel Money';
+                break;
+            }
+
+            card.style.borderColor = borderColor;
+            card.style.background = backgroundColor;
+            card.querySelector('div:first-child').textContent = '✓';
+            card.querySelector('div:first-child').style.color = borderColor;
+            radio.checked = true;
+
+            // Cập nhật text nút thanh toán
+            paymentButtonText.textContent = buttonText;
+          });
+        });
+
+        // Xử lý submit form
+        paymentForm.addEventListener('submit', function(e) {
+          const selectedMethod = selectedPaymentMethod.value;
+
+          // Các phương thức khác sẽ submit form bình thường
+        });
+
+        // Hiệu ứng hover cho nút thanh toán
+        if (paymentButton) {
+          paymentButton.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.boxShadow = '0 12px 35px rgba(102, 126, 234, 0.6)';
+          });
+
+          paymentButton.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 8px 25px rgba(102, 126, 234, 0.4)';
+          });
+        }
+
+        // Hiệu ứng hover cho nút quay lại
+        const backButton = document.querySelector('a[onclick="history.back()"]');
+        if (backButton) {
+          backButton.addEventListener('mouseenter', function() {
+            this.style.background = 'rgba(255, 255, 255, 0.2)';
+            this.style.transform = 'translateY(-1px)';
+          });
+
+          backButton.addEventListener('mouseleave', function() {
+            this.style.background = 'rgba(255, 255, 255, 0.1)';
+            this.style.transform = 'translateY(0)';
+          });
+        }
+      });
+
+
+      function getAntiForgeryToken() {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]');
+        return token ? token.value : '';
+      }
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        let time = 10 * 60; // 10 phút = 600 giây
+        const countdownEl = document.getElementById('countdown');
+
+        function updateCountdown() {
+          let minutes = Math.floor(time / 60);
+          let seconds = time % 60;
+          countdownEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+          if (time > 0) {
+            time--;
+          } else {
+            // Hết giờ thì về trang chủ hoặc thông báo
+            countdownEl.textContent = "Hết hạn!";
+            alert("Hết thời gian giữ vé. Vui lòng đặt lại.");
+            window.location.href = "/"; // Chuyển hướng về home (tùy logic)
+          }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      });
+    </script>

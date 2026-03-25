@@ -1,0 +1,204 @@
+@{
+ViewData["Title"] = "Cài đặt";
+}
+
+<!-- ==========Page-Title========== -->
+<section class="page-title bg-one">
+  <div class="container">
+    <div class="page-title-area">
+      <div class="item">
+        <h3 class="title">Cài đặt</h3>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ==========Page-Title========== -->
+
+<!-- ==========Settings-Section========== -->
+<div class="settings-section padding-bottom padding-top" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); min-height: 100vh; padding: 40px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Account Settings -->
+        <div class="settings-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h4 style="color: #fff; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-user-cog" style="margin-right: 10px; color: #667eea;"></i>
+            Cài đặt tài khoản
+          </h4>
+
+          <div class="settings-options">
+            <a href="/Profile/Edit" class="settings-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: all 0.3s ease;">
+              <div style="display: flex; align-items: center;">
+                <i class="fas fa-edit" style="color: #28a745; font-size: 18px; margin-right: 15px;"></i>
+                <div>
+                  <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Chỉnh sửa thông tin cá nhân</h6>
+                  <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Cập nhật họ tên, email, số điện thoại</p>
+                </div>
+              </div>
+              <i class="fas fa-chevron-right" style="color: #a0a0a0; font-size: 12px;"></i>
+            </a>
+
+            <a href="/Profile/ChangePassword" class="settings-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: all 0.3s ease;">
+              <div style="display: flex; align-items: center;">
+                <i class="fas fa-lock" style="color: #ffc107; font-size: 18px; margin-right: 15px;"></i>
+                <div>
+                  <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Đổi mật khẩu</h6>
+                  <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Thay đổi mật khẩu tài khoản</p>
+                </div>
+              </div>
+              <i class="fas fa-chevron-right" style="color: #a0a0a0; font-size: 12px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="settings-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h4 style="color: #fff; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-bell" style="margin-right: 10px; color: #ffc107;"></i>
+            Thông báo
+          </h4>
+
+          <div class="notification-settings">
+            <div class="setting-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+              <div>
+                <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Thông báo email</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Nhận thông báo qua email</p>
+              </div>
+              <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px;">
+                  <span class="slider-thumb" style="position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="setting-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+              <div>
+                <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Thông báo SMS</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Nhận thông báo qua SMS</p>
+              </div>
+              <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px;">
+                  <span class="slider-thumb" style="position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="setting-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 0;">
+              <div>
+                <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Thông báo khuyến mãi</h6>
+                <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Nhận thông báo về ưu đãi</p>
+              </div>
+              <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px;">
+                  <span class="slider-thumb" style="position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy Settings -->
+        <div class="settings-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+          <h4 style="color: #fff; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-shield-alt" style="margin-right: 10px; color: #dc3545;"></i>
+            Bảo mật & Quyền riêng tư
+          </h4>
+
+          <div class="privacy-settings">
+            <a href="/Privacy" class="settings-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: all 0.3s ease;">
+              <div style="display: flex; align-items: center;">
+                <i class="fas fa-file-contract" style="color: #6c757d; font-size: 18px; margin-right: 15px;"></i>
+                <div>
+                  <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Chính sách bảo mật</h6>
+                  <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Tìm hiểu về cách chúng tôi bảo vệ thông tin của bạn</p>
+                </div>
+              </div>
+              <i class="fas fa-chevron-right" style="color: #a0a0a0; font-size: 12px;"></i>
+            </a>
+
+            <a href="/Terms" class="settings-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; text-decoration: none; margin-bottom: 10px; transition: all 0.3s ease;">
+              <div style="display: flex; align-items: center;">
+                <i class="fas fa-gavel" style="color: #6c757d; font-size: 18px; margin-right: 15px;"></i>
+                <div>
+                  <h6 style="color: #fff; font-weight: 600; margin: 0; font-size: 14px;">Điều khoản sử dụng</h6>
+                  <p style="color: #a0a0a0; font-size: 12px; margin: 0;">Điều khoản và điều kiện sử dụng dịch vụ</p>
+                </div>
+              </div>
+              <i class="fas fa-chevron-right" style="color: #a0a0a0; font-size: 12px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-card" style="background: rgba(220, 53, 69, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(220, 53, 69, 0.3); border-radius: 20px; padding: 30px; box-shadow: 0 8px 32px rgba(220, 53, 69, 0.1);">
+          <h4 style="color: #dc3545; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center;">
+            <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+            Vùng nguy hiểm
+          </h4>
+
+          <div class="danger-actions">
+            <button class="danger-btn" style="background: rgba(220, 53, 69, 0.2); border: 1px solid #dc3545; color: #dc3545; padding: 12px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%; margin-bottom: 10px;">
+              <i class="fas fa-trash" style="margin-right: 8px;"></i>
+              Xóa tài khoản
+            </button>
+
+            <p style="color: #a0a0a0; font-size: 12px; margin: 0; text-align: center;">
+              Hành động này không thể hoàn tác. Tất cả dữ liệu của bạn sẽ bị xóa vĩnh viễn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ==========Settings-Section========== -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Hover effects for settings items
+    const settingsItems = document.querySelectorAll('.settings-item');
+    settingsItems.forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.background = 'rgba(255, 255, 255, 0.1)';
+        this.style.transform = 'translateX(5px)';
+      });
+
+      item.addEventListener('mouseleave', function() {
+        this.style.background = 'rgba(255, 255, 255, 0.05)';
+        this.style.transform = 'translateX(0)';
+      });
+    });
+
+    // Toggle switch functionality
+    const switches = document.querySelectorAll('.switch input');
+    switches.forEach(switchEl => {
+      switchEl.addEventListener('change', function() {
+        const slider = this.nextElementSibling;
+        if (this.checked) {
+          slider.style.backgroundColor = '#667eea';
+          slider.querySelector('.slider-thumb').style.transform = 'translateX(26px)';
+        } else {
+          slider.style.backgroundColor = '#ccc';
+          slider.querySelector('.slider-thumb').style.transform = 'translateX(0)';
+        }
+      });
+    });
+
+    // Danger button hover effect
+    const dangerBtn = document.querySelector('.danger-btn');
+    if (dangerBtn) {
+      dangerBtn.addEventListener('mouseenter', function() {
+        this.style.background = 'rgba(220, 53, 69, 0.3)';
+        this.style.transform = 'translateY(-2px)';
+      });
+
+      dangerBtn.addEventListener('mouseleave', function() {
+        this.style.background = 'rgba(220, 53, 69, 0.2)';
+        this.style.transform = 'translateY(0)';
+      });
+    }
+  });
+</script>

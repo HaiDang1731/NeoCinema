@@ -1,0 +1,151 @@
+﻿@model IEnumerable<NeoCinema.Core.Models.Showtime>
+  @{
+  ViewData["Title"] = "Lịch chiếu";
+  var movies = ViewBag.Movies as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+  var rooms = ViewBag.Rooms as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+  var regions = ViewBag.Regions as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+  var cinemas = ViewBag.Cinemas as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+
+  string selectedRegion = Context.Request.Query["region"].ToString();
+  string selectedCinema = Context.Request.Query["cinemaId"].ToString();
+  string selectedMovie = Context.Request.Query["movieId"].ToString();
+  string selectedRoom = Context.Request.Query["roomId"].ToString();
+  string selectedDate = Context.Request.Query["date"].ToString();
+
+  int page = ViewBag.Page ?? 1;
+  int pageSize = ViewBag.PageSize ?? 10;
+  int totalCount = ViewBag.TotalCount ?? 0;
+  int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+  }
+
+  <style>
+    .small {
+      font-size: 0.8rem;
+    }
+
+    .strong {
+      font-weight: bold;
+    }
+
+    .muted {
+      color: #6c757d;
+    }
+  </style>
+
+  <div class="container">
+    <div class="page-inner">
+      <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+        <div>
+          <h3 class="fw-bold mb-3">Danh sách Lịch chiếu</h3>
+        </div>
+        <div class="ms-auto py-2 py-md-0">
+          <a asp-action="ShowtimeCreate" class="btn btn-primary">Thêm lịch chiếu</a>
+        </div>
+      </div>
+
+      <form method="get" class="row g-2 mb-3">
+        <div class="col-md-2">
+          <select name="region" class="form-select" asp-items="regions">
+            <option value="">-- Tất cả khu vực --</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select name="cinemaId" class="form-select" asp-items="cinemas">
+            <option value="">-- Tất cả rạp --</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select name="movieId" class="form-select" asp-items="movies">
+            <option value="">-- Tất cả phim --</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select name="roomId" class="form-select" asp-items="rooms">
+            <option value="">-- Tất cả phòng --</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="date" name="date" class="form-control" value="@selectedDate" />
+        </div>
+        <div class="col-md-1 d-grid">
+          <button type="submit" class="btn btn-outline-primary" style="padding: 0px">Lọc</button>
+        </div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>Phim</th>
+              <th>Rạp chiếu</th>
+              <th>Thời gian chiếu</th>
+              <th>Thời hạn chiếu</th>
+              <th>Giá vé</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (Model != null && Model.Any())
+            {
+            foreach (var s in Model)
+            {
+            <tr>
+              <td>@s.Movie?.Title</td>
+              <td><strong>@s.Room?.Cinema?.Name - @s.Room?.Name</strong><br /><small class="text-muted">@s.Room?.Cinema?.Region</small></td>
+              <td><strong>@s.StartTime.ToString("dd/MM/yyyy HH:mm")</strong><br /><small>-> @s.EndTime.ToString("dd/MM/yyyy HH:mm")</small></td>
+              <td>@s.ValidFrom.ToString("dd/MM/yyyy") -> @s.ValidTo.ToString("dd/MM/yyyy")</td>
+              <td>@s.TicketPrice.ToString("N0")</td>
+              <td>
+                <a asp-action="ShowtimeEdit" asp-route-id="@s.Id" class="btn btn-sm btn-warning">Sửa</a>
+                <form asp-action="ShowtimeDelete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa lịch chiếu này?');">
+                  @Html.AntiForgeryToken()
+                  <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                </form>
+              </td>
+            </tr>
+            }
+            }
+            else
+            {
+            <tr>
+              <td colspan="6" class="text-center">Chưa có lịch chiếu</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages > 1)
+      {
+      <nav aria-label="Page navigation" class="d-flex align-items-center" style="justify-content: space-between;  ">
+        <ul class="pagination mb-0">
+          <li class="page-item @(page == 1 ? " disabled" : "" )">
+            <a class="page-link" href="?region=@selectedRegion&cinemaId=@selectedCinema&movieId=@selectedMovie&roomId=@selectedRoom&date=@selectedDate&page=@(page-1)&pageSize=@pageSize">«</a>
+          </li>
+          @for (int i = Math.Max(1, page - 2); i <= Math.Min(totalPages, page + 2); i++) { <li class="page-item @(i == page ? " active" : "" )">
+            <a class="page-link" href="?region=@selectedRegion&cinemaId=@selectedCinema&movieId=@selectedMovie&roomId=@selectedRoom&date=@selectedDate&page=@i&pageSize=@pageSize">@i</a>
+            </li>
+            }
+            <li class="page-item @(page == totalPages ? " disabled" : "" )">
+              <a class="page-link" href="?region=@selectedRegion&cinemaId=@selectedCinema&movieId=@selectedMovie&roomId=@selectedRoom&date=@selectedDate&page=@(page+1)&pageSize=@pageSize">»</a>
+            </li>
+        </ul>
+
+        <!-- Input pageSize -->
+        <div class="ms-auto" style="width: 70px;">
+          <form method="get" class="d-inline">
+            <input type="hidden" name="region" value="@selectedRegion" />
+            <input type="hidden" name="cinemaId" value="@selectedCinema" />
+            <input type="hidden" name="movieId" value="@selectedMovie" />
+            <input type="hidden" name="roomId" value="@selectedRoom" />
+            <input type="hidden" name="date" value="@selectedDate" />
+            <input type="hidden" name="page" value="1" />
+            <input type="number" name="pageSize" class="form-control" value="@pageSize" min="5" max="100" onchange="this.form.submit()" />
+          </form>
+        </div>
+      </nav>
+
+      }
+
+    </div>
+  </div>

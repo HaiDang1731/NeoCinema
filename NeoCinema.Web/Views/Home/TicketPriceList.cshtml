@@ -1,0 +1,293 @@
+@{
+ViewData["Title"] = "Bảng giá vé";
+}
+
+<style>
+  .price-table {
+    background: #1a1a1a;
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 20px 0;
+  }
+
+  .price-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+  }
+
+  .price-table th {
+    background: #2c3e50;
+    color: white;
+    padding: 15px 10px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #34495e;
+  }
+
+  .price-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid #34495e;
+    background: #000;
+    color: white;
+  }
+
+  .price-table .main-title {
+    background: #3498db;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .day-header {
+    background: #34495e;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+  }
+
+  .seat-header {
+    background: #2c3e50;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+  }
+
+  .time-row {
+    background: #1a1a1a;
+    color: white;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 15px;
+  }
+
+  .discount-section {
+    margin-top: 30px;
+  }
+
+  .discount-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+  }
+
+  .discount-u22 {
+    background: #27ae60;
+  }
+
+  .discount-20 {
+    background: #e74c3c;
+  }
+
+  .discount-50 {
+    background: #f39c12;
+    color: black;
+  }
+
+  .discount-100 {
+    background: #3498db;
+  }
+
+  .price-value {
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  /* Additional Information Styles */
+  .info-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+  }
+
+  .info-header {
+    background: #3498db;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-header i {
+    font-size: 20px;
+  }
+
+  .info-header h5 {
+    margin: 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .info-content {
+    padding: 25px;
+    background: white;
+  }
+
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .info-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .info-list li i {
+    color: #9b59b6;
+    margin-right: 12px;
+    margin-top: 2px;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+</style>
+
+
+<section class="main-page-header speaker-banner bg_img" data-background="/assets/images/banner/banner07.jpg">
+  <div class="container">
+    <div class="speaker-banner-content">
+      <h2 class="title">Bảng giá vé</h2>
+      <ul class="breadcrumb">
+        <li>
+          <a asp-action="Index" asp-controller="Home">
+            Trang chủ
+          </a>
+        </li>
+        <li>
+          Bảng giá vé
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <div class="price-table">
+        <div class="main-title">GIÁ VÉ 2D</div>
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" class="time-row">NGƯỜI LỚN</th>
+              <th colspan="3" class="day-header">Từ thứ 2 đến thứ 5</th>
+              <th colspan="3" class="day-header">Thứ 6, 7, CN và ngày Lễ</th>
+            </tr>
+            <tr>
+              <th class="seat-header">Ghế thường</th>
+              <th class="seat-header">Ghế VIP</th>
+              <th class="seat-header">Ghế đôi</th>
+              <th class="seat-header">Ghế thường</th>
+              <th class="seat-header">Ghế VIP</th>
+              <th class="seat-header">Ghế đôi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time-row">Trước 12:00</td>
+              <td class="price-value">55.000₫</td>
+              <td class="price-value">65.000₫</td>
+              <td class="price-value">140.000₫</td>
+              <td class="price-value">70.000₫</td>
+              <td class="price-value">80.000₫</td>
+              <td class="price-value">170.000₫</td>
+            </tr>
+            <tr>
+              <td class="time-row">Từ 12:00 đến trước 17:00</td>
+              <td class="price-value">70.000₫</td>
+              <td class="price-value">75.000₫</td>
+              <td class="price-value">160.000₫</td>
+              <td class="price-value">80.000₫</td>
+              <td class="price-value">85.000₫</td>
+              <td class="price-value">180.000₫</td>
+            </tr>
+            <tr>
+              <td class="time-row">Từ 17:00 đến trước 23:00</td>
+              <td class="price-value">80.000₫</td>
+              <td class="price-value">85.000₫</td>
+              <td class="price-value">180.000₫</td>
+              <td class="price-value">90.000₫</td>
+              <td class="price-value">95.000₫</td>
+              <td class="price-value">200.000₫</td>
+            </tr>
+            <tr>
+              <td class="time-row">Từ 23:00</td>
+              <td class="price-value">65.000₫</td>
+              <td class="price-value">70.000₫</td>
+              <td class="price-value">150.000₫</td>
+              <td class="price-value">75.000₫</td>
+              <td class="price-value">80.000₫</td>
+              <td class="price-value">170.000₫</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Discount Section -->
+      <div class="discount-section">
+        <div class="discount-item discount-u22">
+          <div>THÀNH VIÊN U22</div>
+          <div>Đồng giá 55.000₫/vé 2D từ Thứ 2 đến Thứ 6</div>
+        </div>
+
+        <div class="discount-item discount-20">
+          <div>TRẺ EM, NGƯỜI CAO TUỔI, NGƯỜI CÓ CÔNG VỚI CÁCH MẠNG, NGƯỜI CÓ HOÀN CẢNH ĐẶC BIỆT KHÓ KHĂN</div>
+          <div>Giảm 20%</div>
+        </div>
+
+        <div class="discount-item discount-50">
+          <div>NGƯỜI KHUYẾT TẬT NẶNG</div>
+          <div>Giảm 50%</div>
+        </div>
+
+        <div class="discount-item discount-100">
+          <div>NGƯỜI KHUYẾT TẬT ĐẶC BIỆT NẶNG, TRẺ EM DƯỚI 0.7M ĐI KÈM VỚI NGƯỜI LỚN</div>
+          <div>Giảm 100%</div>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="info-card">
+            <div class="info-header">
+              <i class="fas fa-info-circle"></i>
+              <h5>Thông tin bổ sung</h5>
+            </div>
+            <div class="info-content">
+              <ul class="info-list">
+                <li><i class="fas fa-check"></i> Giá vé có thể thay đổi tùy theo từng rạp chiếu</li>
+                <li><i class="fas fa-check"></i> Áp dụng cho tất cả phim 2D tại hệ thống rạp NeoCinema</li>
+                <li><i class="fas fa-check"></i> Giá vé đã bao gồm thuế VAT</li>
+                <li><i class="fas fa-check"></i> Khách hàng cần xuất trình giấy tờ tùy thân để được hưởng ưu đãi</li>
+                <li><i class="fas fa-check"></i> Chương trình ưu đãi có thể thay đổi mà không cần thông báo trước</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>

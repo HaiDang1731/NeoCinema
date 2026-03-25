@@ -1,0 +1,93 @@
+@model NeoCinema.Core.Models.Movie
+
+@{
+var isEdit = Model != null && Model.Id > 0;
+ViewData["Title"] = isEdit ? "Sửa Phim" : "Thêm Phim";
+}
+
+<div class="container">
+  <div class="page-inner">
+    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+      <div>
+        <h3 class="fw-bold mb-3">@ViewData["Title"]</h3>
+      </div>
+      <div class="ms-auto py-2 py-md-0">
+        <a asp-action="Movie" class="btn btn-secondary">Quay lại</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <form asp-action="@(isEdit ? "MovieEdit" : "MovieCreate" )" method="post" class="row g-3">
+          @Html.AntiForgeryToken()
+          @if (isEdit) { <input type="hidden" asp-for="Id" /> }
+
+          <div class="col-12">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="Director" class="form-label"></label>
+            <input asp-for="Director" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label asp-for="Cast" class="form-label"></label>
+            <input asp-for="Cast" class="form-control" />
+          </div>
+
+          <div class="col-md-4">
+            <label asp-for="DurationMinutes" class="form-label"></label>
+            <input asp-for="DurationMinutes" type="number" min="1" class="form-control" />
+            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+          </div>
+          <div class="col-md-4">
+            <label asp-for="ReleaseDate" class="form-label"></label>
+            <input asp-for="ReleaseDate" type="date" class="form-control" />
+          </div>
+          <div class="col-md-4">
+            <label asp-for="Genre" class="form-label"></label>
+            <input asp-for="Genre" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label asp-for="PosterUrl" class="form-label"></label>
+            <input asp-for="PosterUrl" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label asp-for="BannerUrl" class="form-label"></label>
+            <input asp-for="BannerUrl" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label asp-for="TrailerUrl" class="form-label"></label>
+            <input asp-for="TrailerUrl" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label asp-for="Language" class="form-label"></label>
+            <input asp-for="Language" class="form-control" />
+          </div>
+          <div class="col-md-3">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" type="number" min="0" max="21" class="form-control" />
+          </div>
+
+          <div class="col-12">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<NeoCinema.Core.Enums.MovieStatus>()"></select>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">@(isEdit ? "Lưu thay đổi" : "Tạo phim")</button>
+            <a asp-action="Movie" class="btn btn-outline-secondary ms-2">Hủy</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

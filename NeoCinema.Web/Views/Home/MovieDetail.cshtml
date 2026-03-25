@@ -1,0 +1,422 @@
+@model NeoCinema.Core.Models.Movie
+@{
+ViewData["Title"] = Model.Title;
+var showtimes = ViewBag.Showtimes as List<NeoCinema.Core.Models.Showtime> ?? new();
+  var embedUrl = "";
+  if (!string.IsNullOrWhiteSpace(Model.TrailerUrl))
+  {
+  if (Model.TrailerUrl.Contains("youtube.com/watch?v="))
+  {
+  string videoId = Model.TrailerUrl.Split("watch?v=")[1].Split('&')[0];
+  embedUrl = $"https://www.youtube.com/embed/{videoId}";
+  }
+  else if (Model.TrailerUrl.Contains("youtu.be/"))
+  {
+  string videoId = Model.TrailerUrl.Split("youtu.be/")[1].Split('?')[0];
+  embedUrl = $"https://www.youtube.com/embed/{videoId}";
+  }
+  else
+  {
+  embedUrl = Model.TrailerUrl;
+  }
+  }
+  }
+
+  <section class="details-banner bg_img" data-background="@(!string.IsNullOrWhiteSpace(Model.BannerUrl) ? Model.BannerUrl : " /assets/images/banner/banner03.jpg")">
+    <div class="container">
+      <div class="details-banner-wrapper">
+        <div class="details-banner-thumb">
+          <img src="@(!string.IsNullOrWhiteSpace(Model.PosterUrl) ? Model.PosterUrl : " /assets/images/movie/venus.jpg")" alt="@Model.Title">
+          @if (!string.IsNullOrWhiteSpace(Model.TrailerUrl))
+          {
+          <a href="@embedUrl" class="video-popup">
+            <img src="/assets/images/movie/video-button.png" alt="Trailer">
+          </a>
+          }
+        </div>
+        <div class="details-banner-content offset-lg-3">
+          <h3 class="title">@Model.Title</h3>
+          <br>
+          <div class="tags">
+            @if (!string.IsNullOrWhiteSpace(Model.Language))
+            {
+            <p><strong>Ngôn ngữ:</strong> @Model.Language</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Director))
+            {
+            <p><strong>Đạo diễn:</strong> @Model.Director</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Cast))
+            {
+            <p><strong>Diễn viên:</strong> @Model.Cast</p>
+            }
+            <p>
+              <strong>Thể loại:</strong> @(string.IsNullOrWhiteSpace(Model.Genre) ? "Chưa cập nhật" : Model.Genre)
+            </p>
+          </div>
+
+          <div class="social-and-duration">
+            <div class="duration-area">
+              <div class="item">
+                <i class="fas fa-calendar-alt"></i><span>phát hành: @Model.ReleaseDate.ToString("dd MMM, yyyy")</span>
+              </div>
+              <div class="item">
+                <i class="far fa-clock"></i><span>thời lượng: @Model.DurationMinutes phút</span>
+              </div>
+              <div class="item">
+                <i class="fas fa-info-circle"></i><span>trạng thái:
+                  @if (Model.Status == NeoCinema.Core.Enums.MovieStatus.NowShowing)
+                  {
+                  <span class="text-success">Đang chiếu</span>
+                  }
+                  else if (Model.Status == NeoCinema.Core.Enums.MovieStatus.Upcoming)
+                  {
+                  <span class="text-warning">Sắp công chiếu</span>
+                  }
+                  else
+                  {
+                  <span class="text-muted">@Model.Status</span>
+                  }
+                </span>
+              </div>
+            </div>
+            <ul class="social-share">
+              <li><a href="#0"><i class="fab fa-facebook-f"></i></a></li>
+              <li><a href="#0"><i class="fab fa-twitter"></i></a></li>
+              <li><a href="#0"><i class="fab fa-pinterest-p"></i></a></li>
+              <li><a href="#0"><i class="fab fa-linkedin-in"></i></a></li>
+              <li><a href="#0"><i class="fab fa-google-plus-g"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==========Banner-Section========== -->
+
+  <!-- ==========Book-Section========== -->
+  <section class="book-section bg-one">
+    <div class="container">
+      <div class="book-wrapper offset-lg-3">
+        <div class="left-side">
+          <div class="item">
+            <div class="item-header">
+              <div class="thumb">
+                <img src="/assets/images/movie/tomato2.png" alt="movie">
+              </div>
+              <div class="counter-area">
+                <span class="counter-item odometer" data-odometer-final="88">0</span>
+              </div>
+            </div>
+            <p>tomatometer</p>
+          </div>
+          <div class="item">
+            <div class="item-header">
+              <div class="thumb">
+                <img src="/assets/images/movie/cake2.png" alt="movie">
+              </div>
+              <div class="counter-area">
+                <span class="counter-item odometer" data-odometer-final="88">0</span>
+              </div>
+            </div>
+            <p>audience Score</p>
+          </div>
+          <div class="item">
+            <div class="item-header">
+              <h5 class="title">4.5</h5>
+              <div class="rated">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+              </div>
+            </div>
+            <p>Đánh giá của người dùng</p>
+          </div>
+          <div class="item">
+            <div class="item-header">
+              <div class="rated rate-it">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+              </div>
+              <h5 class="title">0.0</h5>
+            </div>
+            <p><a href="#0">Đánh giá</a></p>
+          </div>
+        </div>
+        @if (Model.Status == NeoCinema.Core.Enums.MovieStatus.NowShowing)
+        {
+        <a asp-area="" asp-controller="Home" asp-action="MovieTicketPlan" asp-route-id="@Model.Id" class="custom-button">Đặt vé ngay</a>
+        }
+        else if (Model.Status == NeoCinema.Core.Enums.MovieStatus.Upcoming)
+        {
+        <a href="#0" class="custom-button disabled">Sắp công chiếu</a>
+        }
+        else
+        {
+        <a href="#0" class="custom-button disabled">Không có lịch chiếu</a>
+        }
+      </div>
+    </div>
+  </section>
+  <!-- ==========Book-Section========== -->
+
+  <!-- ==========Movie-Section========== -->
+  <section class="movie-details-section padding-top padding-bottom">
+    <div class="container">
+      <div class="row justify-content-center flex-wrap-reverse mb--50">
+        <div class="col-lg-3 col-sm-10 col-md-6 mb-50">
+          <div class="widget-1 widget-tags">
+            <ul>
+              <li>
+                <a href="#0">2D</a>
+              </li>
+              <li>
+                <a href="#0">imax 2D</a>
+              </li>
+              <li>
+                <a href="#0">4DX</a>
+              </li>
+            </ul>
+          </div>
+          <div class="widget-1 widget-offer">
+            <h3 class="title">Khuyến mãi áp dụng</h3>
+            <div class="offer-body">
+              <div class="offer-item">
+                <div class="thumb">
+                  <img src="/assets/images/sidebar/offer01.png" alt="sidebar">
+                </div>
+                <div class="content">
+                  <h6>
+                    <a href="#0">Khuyến mãi MoMo </a>
+                  </h6>
+                  <p>Giảm giá tới 20% khi đặt vé qua momopay</p>
+                </div>
+              </div>
+              <div class="offer-item">
+                <div class="thumb">
+                  <img src="/assets/images/sidebar/offer02.png" alt="sidebar">
+                </div>
+                <div class="content">
+                  <h6>
+                    <a href="#0">Khuyến mãi ZaloPay</a>
+                  </h6>
+                  <p>Giao dịch lần đầu với ZaloPay và
+                    nhận hoàn tiền 100% lên đến 20%</p>
+                </div>
+              </div>
+              <div class="offer-item">
+                <div class="thumb">
+                  <img src="/assets/images/sidebar/offer03.png" alt="sidebar">
+                </div>
+                <div class="content">
+                  <h6>
+                    <a href="#0">Khuyến mãi Ví Vietcombank</a>
+                  </h6>
+                  <p>Giảm giá tới 20% khi đặt vé qua ví Vietcombank</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="widget-1 widget-banner">
+            <div class="widget-1-body">
+              <a href="#0">
+                <img src="/assets/images/sidebar/banner/banner01.jpg" alt="banner">
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-9 mb-50">
+          <!-- Trailer -->
+          <div class="movie-details">
+            <div class="item">
+              <h5 class="sub-title">Trailer</h5>
+              @if (!string.IsNullOrWhiteSpace(embedUrl))
+              {
+              <div class="video-container">
+                <iframe src="@embedUrl" width="100%" height="450" frameborder="0" allowfullscreen></iframe>
+              </div>
+              }
+              else
+              {
+              <p>Chưa có trailer.</p>
+              }
+            </div>
+
+            <div class="tab summery-review">
+              <ul class="tab-menu">
+                <li class="active">
+                  Mô tả phim
+                </li>
+                <li>
+                  Đánh giá của người dùng <span>2</span>
+                </li>
+              </ul>
+              <div class="tab-area">
+                <!-- Mô tả phim -->
+                <div class="tab-item active">
+                  <div class="item ">
+                    <h5 class="sub-title">Mô tả phim</h5>
+                    <p>@(Model.Description ?? "Chưa có mô tả phim.")</p>
+                  </div>
+                  <!-- Ảnh phim -->
+                  <h3 class="title">Ảnh phim</h3>
+                  <div class="details-photos owl-carousel">
+                    <div class="thumb">
+                      <a href="/assets/images/movie/movie-details01.jpg" class="img-pop">
+                        <img src="/assets/images/movie/movie-details01.jpg" alt="movie">
+                      </a>
+                    </div>
+                    <div class="thumb">
+                      <a href="/assets/images/movie/movie-details02.jpg" class="img-pop">
+                        <img src="/assets/images/movie/movie-details02.jpg" alt="movie">
+                      </a>
+                    </div>
+                    <div class="thumb">
+                      <a href="/assets/images/movie/movie-details03.jpg" class="img-pop">
+                        <img src="/assets/images/movie/movie-details03.jpg" alt="movie">
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <!-- Đánh giá của người dùng -->
+                <div class="tab-item ">
+                  <div class="movie-review-item">
+                    <div class="author">
+                      <div class="thumb">
+                        <a href="#0">
+                          <img src="/assets/images/cast/cast02.jpg" alt="cast">
+                        </a>
+                      </div>
+                      <div class="movie-review-info">
+                        <span class="reply-date">1 ngày trước</span>
+                        <h6 class="subtitle"><a href="#0">Nguyễn Văn A</a></h6>
+                        <span><i class="fas fa-check"></i> đánh giá được xác thực</span>
+                      </div>
+                    </div>
+                    <div class="movie-review-content">
+                      <div class="review">
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                      </div>
+                      <h6 class="cont-title">Phim hay</h6>
+                      <p>Phim hay, nha mọi người .</p>
+                      <div class="review-meta">
+                        <a href="#0">
+                          <i class="flaticon-hand"></i><span>5</span>
+                        </a>
+                        <a href="#0" class="dislike">
+                          <i class="flaticon-dont-like-symbol"></i><span>1</span>
+                        </a>
+                        <a href="#0">
+                          Báo cáo gian lận
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="movie-review-item">
+                    <div class="author">
+                      <div class="thumb">
+                        <a href="#0">
+                          <img src="/assets/images/cast/cast04.jpg" alt="cast">
+                        </a>
+                      </div>
+                      <div class="movie-review-info">
+                        <span class="reply-date">1 ngày trước</span>
+                        <h6 class="subtitle"><a href="#0">Nguyễn Văn B</a></h6>
+                        <span><i class="fas fa-check"></i> đánh giá được xác thực</span>
+                      </div>
+                    </div>
+                    <div class="movie-review-content">
+                      <div class="review">
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                        <i class="flaticon-favorite-heart-button"></i>
+                      </div>
+                      <h6 class="cont-title">Phim hay</h6>
+                      <p>Phim hay, nha mọi người , lần tới lại đi xe tiếp , phải rủ bạn đi xem lại .</p>
+                      <div class="review-meta">
+                        <a href="#0">
+                          <i class="flaticon-hand"></i><span>5</span>
+                        </a>
+                        <a href="#0" class="dislike">
+                          <i class="flaticon-dont-like-symbol"></i><span>1</span>
+                        </a>
+                        <a href="#0">
+                          Báo cáo gian lận
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="load-more text-center">
+                    <a href="#0" class="custom-button transparent">Xem thêm</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==========Movie-Section========== -->
+
+  <style>
+    .custom-button.disabled {
+      background: #6c757d;
+      color: white;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .custom-button.disabled:hover {
+      background: #6c757d;
+      color: white;
+      transform: none;
+    }
+
+    .text-success {
+      color: #28a745 !important;
+      font-weight: bold;
+    }
+
+    .text-warning {
+      color: #ffc107 !important;
+      font-weight: bold;
+    }
+
+    .text-muted {
+      color: #6c757d !important;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      /* 16:9 aspect ratio */
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>

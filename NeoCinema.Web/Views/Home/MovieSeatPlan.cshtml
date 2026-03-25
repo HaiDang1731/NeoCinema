@@ -1,0 +1,288 @@
+@model NeoCinema.Core.Models.Showtime
+@{
+ViewData["Title"] = "Chọn ghế - " + Model.Movie?.Title;
+var seats = ViewBag.Seats as List<NeoCinema.Core.Models.Seat> ?? new();
+  }
+
+  <section class="details-banner hero-area bg_img seat-plan-banner" data-background="@(Model.Movie?.BannerUrl ?? " /assets/images/banner/banner04.jpg")">
+    <div class="container">
+      <div class="details-banner-wrapper">
+        <div class="details-banner-content style-two">
+          <h3 class="title">@Model.Movie?.Title</h3>
+          <div class="tags">
+            <a href="#0">@Model.Room?.Cinema?.Name</a>
+            <a href="#0">@Model.Movie?.Language - 2D</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==========Banner-Section========== -->
+
+  <!-- ==========Page-Title========== -->
+  <section class="page-title bg-one">
+    <div class="container">
+      <div class="page-title-area">
+        <div class="item md-order-1">
+          <a href="javascript:void(0)" class="custom-button back-button" onclick="history.back()">
+            <i class="flaticon-double-right-arrows-angles"></i> Quay lại
+          </a>
+        </div>
+        <div class="item date-item">
+          <span class="date">@Model.StartTime.ToString("ddd, MMM dd yyyy")</span>
+          <span class="time">@Model.StartTime.ToString("HH:mm")</span>
+        </div>
+        <div class="item">
+          <h5 class="title">@Model.TicketPrice.ToString("N0") VNĐ</h5>
+          <p>Giá vé</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==========Page-Title========== -->
+
+  <!-- ==========Movie-Section========== -->
+  <div class="seat-plan-section padding-bottom padding-top">
+    <div class="container">
+      <div class="screen-area">
+        <h4 class="screen">screen</h4>
+        <div class="screen-thumb">
+          <img src="/assets/images/movie/screen-thumb.png" alt="movie">
+        </div>
+        <h5 class="subtitle">@Model.Room?.Name</h5>
+        <div class="screen-wrapper">
+          <ul class="seat-area">
+            @if (seats.Any())
+            {
+            @foreach (var rowGroup in seats.GroupBy(s => s.Row).OrderBy(g => g.Key))
+            {
+            <li class="seat-line">
+              <span>@rowGroup.Key</span>
+              <ul class="seat--area">
+                <li class="front-seat">
+                  <ul>
+                    @foreach (var seat in rowGroup.OrderBy(s => s.Number))
+                    {
+                    <li class="single-seat @(seat.IsAvailable ? " seat-free" : "seat-booked" )" data-seat-id="@seat.Id" data-seat-row="@seat.Row" data-seat-number="@seat.Number" data-seat-type="@seat.Type">
+                      <span class="sit-num">@seat.Row@seat.Number</span>
+                    </li>
+                    }
+                  </ul>
+                </li>
+              </ul>
+              <span>@rowGroup.Key</span>
+            </li>
+            }
+            }
+            else
+            {
+            <li class="seat-line">
+              <span>Chưa có ghế</span>
+              <ul class="seat--area">
+                <li class="front-seat">
+                  <ul>
+                    <li class="single-seat">
+                      <span>Chưa có ghế nào</span>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+              <span>Chưa có ghế</span>
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hướng dẫn màu sắc ghế -->
+      <div class="seat-legend-section" style="margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+        <h5 style="color: white; margin-bottom: 15px; text-align: center;">Hướng dẫn chọn ghế</h5>
+        <div class="seat-legend-items" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+          <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="legend-seat" style="width: 30px; height: 30px; background-color: #598bbc; border-radius: 6px; border: 2px solid #4a7ba7;"></div>
+            <span style="color: white; font-weight: 500;">Ghế thường - 80.000 VNĐ</span>
+          </div>
+          <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="legend-seat" style="width: 30px; height: 30px; background-color: #c7965a; border-radius: 6px; border: 2px solid #b8864f;"></div>
+            <span style="color: white; font-weight: 500;">Ghế VIP - 85.000 VNĐ</span>
+          </div>
+          <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="legend-seat" style="width: 30px; height: 30px; background-color: #e178da; border-radius: 6px; border: 2px solid #d166c7;"></div>
+            <span style="color: white; font-weight: 500;">Ghế đôi - 90.000 VNĐ</span>
+          </div>
+          <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="legend-seat" style="width: 30px; height: 30px; background-color: #97999b; border-radius: 6px; border: 2px solid #7a7c7e; opacity: 0.6;"></div>
+            <span style="color: white; font-weight: 500;">Đã đặt</span>
+          </div>
+          <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="legend-seat" style="width: 30px; height: 30px; background-color: #28a745; border-radius: 6px; border: 2px solid #1e7e34; box-shadow: 0 0 10px rgba(40, 167, 69, 0.6);"></div>
+            <span style="color: white; font-weight: 500;">Đang chọn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proceed-book bg_img" data-background="/assets/images/movie/movie-bg-proceed.jpg">
+        <div class="proceed-to-book">
+          <div class="book-item">
+            <span>Bạn đã chọn ghế</span>
+            <h3 class="title" id="selectedSeats">Chưa chọn ghế nào</h3>
+          </div>
+          <div class="book-item">
+            <span>Tổng tiền</span>
+            <h3 class="title" id="totalPrice">0 VNĐ</h3>
+          </div>
+          <div class="book-item">
+            <a asp-action="Checkout" asp-route-showtimeId="@Model.Id" class="custom-button" id="proceedButton" style="pointer-events: none; opacity: 0.5;">Tiếp tục</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ==========Movie-Section========== -->
+
+  <style>
+    /* Màu sắc cho các loại ghế */
+    .single-seat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .single-seat.seat-free[data-seat-type="Standard"] {
+      background-color: #598bbc !important;
+      border-color: #4a7ba7;
+      /* Xanh dương */
+    }
+
+    .single-seat.seat-free[data-seat-type="VIP"] {
+      background-color: #c7965a !important;
+      border-color: #b8864f;
+      /* Vàng cam */
+    }
+
+    .single-seat.seat-free[data-seat-type="Couple"] {
+      background-color: #e178da !important;
+      border-color: #d166c7;
+      /* Hồng tím */
+    }
+
+    .single-seat.seat-booked {
+      background-color: #97999b !important;
+      border-color: #7a7c7e;
+      opacity: 0.6;
+      cursor: not-allowed;
+      /* Xám */
+    }
+
+    .single-seat.seat-free.selected {
+      background-color: rgb(32, 166, 20) !important;
+      border-color: rgb(32, 166, 20) !important;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgb(32, 166, 20);
+      color: #fff !important;
+      /* đảm bảo số ghế không bị mất màu */
+    }
+
+    .single-seat:hover:not(.seat-booked) {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .sit-num {
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const seats = document.querySelectorAll('.single-seat.seat-free');
+      const selectedSeatsElement = document.getElementById('selectedSeats');
+      const totalPriceElement = document.getElementById('totalPrice');
+      const proceedButton = document.getElementById('proceedButton');
+
+      let selectedSeats = [];
+      const basePrice = @Model.TicketPrice; // Giá cơ bản từ showtime
+
+      // Giá theo loại ghế
+      const seatPrices = {
+        'Standard': 80000, // Ghế thường
+        'VIP': 85000, // Ghế VIP  
+        'Couple': 90000 // Ghế đôi
+      };
+
+      // Áp dụng màu sắc cho ghế theo loại
+      seats.forEach(seat => {
+        const seatType = seat.getAttribute('data-seat-type');
+        seat.classList.add(`seat-${seatType.toLowerCase()}`);
+      });
+
+      seats.forEach(seat => {
+        seat.addEventListener('click', function() {
+          const seatId = this.getAttribute('data-seat-id');
+          const seatRow = this.getAttribute('data-seat-row');
+          const seatNumber = this.getAttribute('data-seat-number');
+          const seatType = this.getAttribute('data-seat-type');
+          const seatCode = seatRow + seatNumber;
+          const seatPrice = seatPrices[seatType] || basePrice;
+
+          if (this.classList.contains('selected')) {
+            // Bỏ chọn ghế
+            this.classList.remove('selected');
+            selectedSeats = selectedSeats.filter(s => s.id !== seatId);
+          } else {
+            // Chọn ghế
+            this.classList.add('selected');
+            selectedSeats.push({
+              id: seatId,
+              row: seatRow,
+              number: seatNumber,
+              code: seatCode,
+              type: seatType,
+              price: seatPrice
+            });
+          }
+
+          updateSelectedSeats();
+        });
+      });
+
+      function updateSelectedSeats() {
+        if (selectedSeats.length === 0) {
+          selectedSeatsElement.textContent = 'Chưa chọn ghế nào';
+          totalPriceElement.textContent = '0 VNĐ';
+          proceedButton.style.pointerEvents = 'none';
+          proceedButton.style.opacity = '0.5';
+        } else {
+          const seatCodes = selectedSeats.map(s => s.code).join(', ');
+          selectedSeatsElement.textContent = seatCodes;
+
+          // Tính tổng tiền theo giá từng ghế
+          const totalPrice = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+          totalPriceElement.textContent = totalPrice.toLocaleString('vi-VN') + ' VNĐ';
+
+          proceedButton.style.pointerEvents = 'auto';
+          proceedButton.style.opacity = '1';
+        }
+      }
+
+      // Xử lý nút tiếp tục
+      proceedButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (selectedSeats.length > 0) {
+          // Chuyển đến trang thanh toán
+          const seatIds = selectedSeats.map(s => s.id).join(',');
+          window.location.href = `/Home/Checkout?showtimeId=@Model.Id&seatIds=${seatIds}`;
+        }
+      });
+    });
+  </script>

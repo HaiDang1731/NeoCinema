@@ -1,0 +1,737 @@
+﻿@{
+ViewData["Title"] = "Home Page";
+var nowShowing = ViewBag.NowShowing as List<NeoCinema.Core.Models.Movie> ?? new();
+  var upcoming = ViewBag.Upcoming as List<NeoCinema.Core.Models.Movie> ?? new();
+    }
+
+    <div class="container-fluid">
+      <!-- ==========Banner-Section========== -->
+      <section class="banner-section">
+        <div class="banner-bg bg_img bg-fixed" data-background="assets/images/banner/banner01.jpg"></div>
+        <div class="container">
+          <div class="banner-content">
+            <h1 class="title  cd-headline clip">
+              <span class="d-block">book your</span> tickets for
+              <span class="color-theme cd-words-wrapper p-0 m-0">
+                <b class="is-visible">Movie</b>
+                <b>Event</b>
+                <b>Sport</b>
+              </span>
+            </h1>
+            <p>Vé an toàn, bảo mật, đáng tin cậy. Vé của bạn để thưởng thức giải trí trực tiếp!</p>
+          </div>
+        </div>
+      </section>
+      <!-- ==========Banner-Section========== -->
+
+      <!-- ==========Movie-Section========== -->
+      <style>
+        .movie-section .tab-area .item,
+        .movie-section .tab-area .movie-grid {
+          height: 100%;
+        }
+
+        .movie-section .movie-thumb.c-thumb img {
+          width: 100%;
+          height: 420px;
+          object-fit: cover;
+          border-radius: 6px;
+        }
+
+        .movie-section .movie-content.bg-one {
+          min-height: 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+
+        .movie-section .movie-content .title {
+          line-height: 1.3;
+          margin-bottom: 10px;
+        }
+
+        .movie-section .movie-content .title a {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          min-height: 2.6em;
+        }
+      </style>
+      <section class="movie-section padding-top padding-bottom">
+        <div class="container">
+          <div class="tab">
+            <div class="section-header-2">
+              <div class="left">
+                <h2 class="title">Phim</h2>
+                <p>Đừng bỏ lỡ những bộ phim này hôm nay .</p>
+              </div>
+              <ul class="tab-menu">
+                <li class="active">
+                  Phim Đang Chiếu
+                </li>
+                <li>
+                  Phim Sắp Chiếu
+                </li>
+              </ul>
+            </div>
+            <div class="tab-area mb-30-none">
+              <div class="tab-item active">
+                <div class="owl-carousel owl-theme tab-slider">
+                  @foreach (var m in nowShowing)
+                  {
+                  <div class="item">
+                    <div class="movie-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="/Home/MovieDetail/@m.Id">
+                          <img src="@(!string.IsNullOrWhiteSpace(m.PosterUrl) ? m.PosterUrl : " /assets/images/movie/movie01.jpg")" alt="movie">
+                        </a>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="/Home/MovieDetail/@m.Id">@m.Title</a>
+                        </h5>
+                        <ul class="movie-rating-percent">
+                          <li>
+                            <div class="thumb">
+                              <img src="/assets/images/movie/tomato.png" alt="movie">
+                            </div>
+                            <span class="content">@m.Genre</span>
+                          </li>
+                          <li>
+                            <div class="thumb">
+                              <img src="/assets/images/movie/cake.png" alt="movie">
+                            </div>
+                            <span class="content">@m.DurationMinutes phút</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  }
+                </div>
+              </div>
+              <div class="tab-item">
+                <div class="owl-carousel owl-theme tab-slider">
+                  @foreach (var m in upcoming)
+                  {
+                  <div class="item">
+                    <div class="movie-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="/Home/MovieDetail/@m.Id">
+                          <img src="@(!string.IsNullOrWhiteSpace(m.PosterUrl) ? m.PosterUrl : " /assets/images/movie/movie02.jpg")" alt="movie">
+                        </a>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="/Home/MovieDetail/@m.Id">@m.Title</a>
+                        </h5>
+                        <ul class="movie-rating-percent">
+                          <li>
+                            <div class="thumb">
+                              <img src="/assets/images/movie/tomato.png" alt="movie">
+                            </div>
+                            <span class="content">@m.Genre</span>
+                          </li>
+                          <li>
+                            <div class="thumb">
+                              <img src="/assets/images/movie/cake.png" alt="movie">
+                            </div>
+                            <span class="content">Khởi chiếu: @m.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==========Movie-Section========== -->
+      <!-- ==========Event-Section========== -->
+      <section class="event-section padding-top padding-bottom bg-four">
+        <div class="container">
+          <div class="tab">
+            <div class="section-header-2">
+              <div class="left">
+                <h2 class="title">Sự kiện</h2>
+                <p>Hãy chắc chắn không bỏ lỡ sự kiện này hôm nay.</p>
+              </div>
+              <ul class="tab-menu">
+                <li class="active">
+                  Đang diễn ra
+                </li>
+                <li>
+                  Sắp diễn ra
+                </li>
+                <li>
+                  Tất cả
+                </li>
+              </ul>
+            </div>
+            <div class="tab-area mb-30-none">
+              <div class="tab-item active">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event01.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">Digital Economy Conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event02.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">web design conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event03.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">digital thinkers meetup</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event04.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world digital conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-item">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event01.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">Digital Economy Conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event02.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">web design conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event03.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">digital thinkers meetup</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event04.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world digital conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-item">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event01.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">Digital Economy Conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event02.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">web design conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event03.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">digital thinkers meetup</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="event-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/event/event04.jpg" alt="event">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world digital conference 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==========Event-Section========== -->
+      <!-- ==========Sports-Section========== -->
+      <section class="sports-section padding-top padding-bottom">
+        <div class="container">
+          <div class="tab">
+            <div class="section-header-2">
+              <div class="left">
+                <h2 class="title">Khuyến mãi</h2>
+                <p>Khuyến mãi hot đừng bỏ lỡ Cùng với NeoCinema.</p>
+              </div>
+              <ul class="tab-menu">
+                <li class="active">
+                  Đang diễn ra
+                </li>
+                <li>
+                  Sắp diễn ra
+                </li>
+                <li>
+                  Tất cả
+                </li>
+              </ul>
+            </div>
+            <div class="tab-area mb-30-none">
+              <div class="tab-item active">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports01.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">football league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports02.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world cricket league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports03.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">basket ball league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports04.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world badminton league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-item">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports01.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">football league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports02.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world cricket league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports03.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">basket ball league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports04.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world badminton league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-item">
+                <div class="owl-carousel owl-theme tab-slider">
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports01.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">football league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports02.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world cricket league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports03.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">basket ball league tournament</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="sports-grid">
+                      <div class="movie-thumb c-thumb">
+                        <a href="#0">
+                          <img src="assets/images/sports/sports04.jpg" alt="sports">
+                        </a>
+                        <div class="event-date">
+                          <h6 class="date-title">28</h6>
+                          <span>Dec</span>
+                        </div>
+                      </div>
+                      <div class="movie-content bg-one">
+                        <h5 class="title m-0">
+                          <a href="#0">world badminton league 2020</a>
+                        </h5>
+                        <div class="movie-rating-percent">
+                          <span>327 Montague Street</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==========Sports-Section========== -->
+    </div>
